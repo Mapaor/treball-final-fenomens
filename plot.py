@@ -15,7 +15,6 @@ plt.rcParams.update({
 filename = 'resultsLoop/SIM-L64-TEMP1.000_EM.seq'
 
 try:
-    # Columnes: 1:N, 2:T*, 3:m, 4:<E>, 5:Var(E), 6:<M>, 7:Var(M)
     # Fem servir usecols per agafar certes columnes (index 0 es la primera columna)
     P, E, Mag, N  = np.loadtxt(
         filename, 
