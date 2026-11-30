@@ -1,0 +1,900 @@
+ 
+ =========================
+ Mon Nov 16 16:58:16 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.2692000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -5552.0000000000000      MAGNE =       -1912
+ MC=        2000  ENERGIA =  -6004.0000000000000      MAGNE =       -3064
+ MC=        3000  ENERGIA =  -6052.0000000000000      MAGNE =       -2902
+ MC=        4000  ENERGIA =  -6132.0000000000000      MAGNE =       -3002
+ MC=        5000  ENERGIA =  -5768.0000000000000      MAGNE =       -2626
+ MC=        6000  ENERGIA =  -6140.0000000000000      MAGNE =       -3190
+ MC=        7000  ENERGIA =  -5796.0000000000000      MAGNE =       -2456
+ MC=        8000  ENERGIA =  -5980.0000000000000      MAGNE =       -2860
+ MC=        9000  ENERGIA =  -5788.0000000000000      MAGNE =       -2428
+ MC=       10000  ENERGIA =  -5616.0000000000000      MAGNE =       -1926
+ MC=       11000  ENERGIA =  -6108.0000000000000      MAGNE =       -3152
+ MC=       12000  ENERGIA =  -5952.0000000000000      MAGNE =       -2876
+ MC=       13000  ENERGIA =  -6120.0000000000000      MAGNE =       -3150
+ MC=       14000  ENERGIA =  -5772.0000000000000      MAGNE =       -1530
+ MC=       15000  ENERGIA =  -6036.0000000000000      MAGNE =       -2642
+ MC=       16000  ENERGIA =  -6148.0000000000000      MAGNE =       -3008
+ MC=       17000  ENERGIA =  -5444.0000000000000      MAGNE =       -2298
+ MC=       18000  ENERGIA =  -5672.0000000000000      MAGNE =       -2802
+ MC=       19000  ENERGIA =  -5888.0000000000000      MAGNE =       -2366
+ MC=       20000  ENERGIA =  -5736.0000000000000      MAGNE =       -2934
+ 
+ Mon Nov 16 16:58:22 2026                                        
+ 
+ CPUTIME =    5.43750000    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:15:25 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =   0.80000000000000004      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        2000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        3000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        4000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        5000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        6000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        7000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        8000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        9000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       10000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       11000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       12000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       13000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       14000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       15000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       16000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       17000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       18000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       19000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       20000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ 
+ Mon Nov 16 17:15:27 2026                                        
+ 
+ CPUTIME =    2.15625000    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:15:53 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.8999999999999999      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -3144.0000000000000      MAGNE =         314
+ MC=        2000  ENERGIA =  -3512.0000000000000      MAGNE =         -46
+ MC=        3000  ENERGIA =  -3236.0000000000000      MAGNE =        -288
+ MC=        4000  ENERGIA =  -3572.0000000000000      MAGNE =          42
+ MC=        5000  ENERGIA =  -3652.0000000000000      MAGNE =         600
+ MC=        6000  ENERGIA =  -3652.0000000000000      MAGNE =         234
+ MC=        7000  ENERGIA =  -3552.0000000000000      MAGNE =          14
+ MC=        8000  ENERGIA =  -3436.0000000000000      MAGNE =          90
+ MC=        9000  ENERGIA =  -3488.0000000000000      MAGNE =        -188
+ MC=       10000  ENERGIA =  -3464.0000000000000      MAGNE =        -134
+ MC=       11000  ENERGIA =  -3508.0000000000000      MAGNE =          -2
+ MC=       12000  ENERGIA =  -3736.0000000000000      MAGNE =          64
+ MC=       13000  ENERGIA =  -3492.0000000000000      MAGNE =         702
+ MC=       14000  ENERGIA =  -3480.0000000000000      MAGNE =         320
+ MC=       15000  ENERGIA =  -3624.0000000000000      MAGNE =        -384
+ MC=       16000  ENERGIA =  -3580.0000000000000      MAGNE =         128
+ MC=       17000  ENERGIA =  -3440.0000000000000      MAGNE =         356
+ MC=       18000  ENERGIA =  -3620.0000000000000      MAGNE =          88
+ MC=       19000  ENERGIA =  -3488.0000000000000      MAGNE =        -184
+ MC=       20000  ENERGIA =  -3540.0000000000000      MAGNE =         -94
+ 
+ Mon Nov 16 17:15:56 2026                                        
+ 
+ CPUTIME =    3.07812500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:16:20 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.1000000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -6412.0000000000000      MAGNE =         130
+ MC=        2000  ENERGIA =  -6312.0000000000000      MAGNE =        -482
+ MC=        3000  ENERGIA =  -6256.0000000000000      MAGNE =         874
+ MC=        4000  ENERGIA =  -6460.0000000000000      MAGNE =         700
+ MC=        5000  ENERGIA =  -6460.0000000000000      MAGNE =         772
+ MC=        6000  ENERGIA =  -6552.0000000000000      MAGNE =        2018
+ MC=        7000  ENERGIA =  -6892.0000000000000      MAGNE =        3610
+ MC=        8000  ENERGIA =  -6756.0000000000000      MAGNE =        3578
+ MC=        9000  ENERGIA =  -6956.0000000000000      MAGNE =        3680
+ MC=       10000  ENERGIA =  -6920.0000000000000      MAGNE =        3624
+ MC=       11000  ENERGIA =  -6884.0000000000000      MAGNE =        3592
+ MC=       12000  ENERGIA =  -6720.0000000000000      MAGNE =        3512
+ MC=       13000  ENERGIA =  -6800.0000000000000      MAGNE =        3584
+ MC=       14000  ENERGIA =  -6776.0000000000000      MAGNE =        3508
+ MC=       15000  ENERGIA =  -7000.0000000000000      MAGNE =        3620
+ MC=       16000  ENERGIA =  -6584.0000000000000      MAGNE =        3466
+ MC=       17000  ENERGIA =  -7028.0000000000000      MAGNE =        3618
+ MC=       18000  ENERGIA =  -6740.0000000000000      MAGNE =        3538
+ MC=       19000  ENERGIA =  -6856.0000000000000      MAGNE =        3662
+ MC=       20000  ENERGIA =  -6800.0000000000000      MAGNE =        3570
+ 
+ Mon Nov 16 17:16:23 2026                                        
+ 
+ CPUTIME =    2.54687500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:30:30 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =   0.80000000000000004      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        2000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        3000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        4000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        5000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        6000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        7000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        8000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        9000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       10000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       11000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       12000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       13000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       14000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       15000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       16000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       17000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       18000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       19000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       20000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ 
+ Mon Nov 16 17:30:41 2026                                        
+ 
+ CPUTIME =    5.93750000    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:30:43 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.1000000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -6412.0000000000000      MAGNE =         130
+ MC=        2000  ENERGIA =  -6312.0000000000000      MAGNE =        -482
+ MC=        3000  ENERGIA =  -6256.0000000000000      MAGNE =         874
+ MC=        4000  ENERGIA =  -6460.0000000000000      MAGNE =         700
+ MC=        5000  ENERGIA =  -6460.0000000000000      MAGNE =         772
+ MC=        6000  ENERGIA =  -6552.0000000000000      MAGNE =        2018
+ MC=        7000  ENERGIA =  -6892.0000000000000      MAGNE =        3610
+ MC=        8000  ENERGIA =  -6756.0000000000000      MAGNE =        3578
+ MC=        9000  ENERGIA =  -6956.0000000000000      MAGNE =        3680
+ MC=       10000  ENERGIA =  -6920.0000000000000      MAGNE =        3624
+ MC=       11000  ENERGIA =  -6884.0000000000000      MAGNE =        3592
+ MC=       12000  ENERGIA =  -6720.0000000000000      MAGNE =        3512
+ MC=       13000  ENERGIA =  -6800.0000000000000      MAGNE =        3584
+ MC=       14000  ENERGIA =  -6776.0000000000000      MAGNE =        3508
+ MC=       15000  ENERGIA =  -7000.0000000000000      MAGNE =        3620
+ MC=       16000  ENERGIA =  -6584.0000000000000      MAGNE =        3466
+ MC=       17000  ENERGIA =  -7028.0000000000000      MAGNE =        3618
+ MC=       18000  ENERGIA =  -6740.0000000000000      MAGNE =        3538
+ MC=       19000  ENERGIA =  -6856.0000000000000      MAGNE =        3662
+ MC=       20000  ENERGIA =  -6800.0000000000000      MAGNE =        3570
+ 
+ Mon Nov 16 17:30:55 2026                                        
+ 
+ CPUTIME =    6.70312500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:30:57 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.2690000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -5420.0000000000000      MAGNE =       -1352
+ MC=        2000  ENERGIA =  -5464.0000000000000      MAGNE =        -104
+ MC=        3000  ENERGIA =  -5888.0000000000000      MAGNE =       -3006
+ MC=        4000  ENERGIA =  -5920.0000000000000      MAGNE =       -2440
+ MC=        5000  ENERGIA =  -5880.0000000000000      MAGNE =       -2640
+ MC=        6000  ENERGIA =  -5940.0000000000000      MAGNE =       -3016
+ MC=        7000  ENERGIA =  -6172.0000000000000      MAGNE =       -2976
+ MC=        8000  ENERGIA =  -5876.0000000000000      MAGNE =       -2730
+ MC=        9000  ENERGIA =  -5544.0000000000000      MAGNE =       -2414
+ MC=       10000  ENERGIA =  -5788.0000000000000      MAGNE =       -2728
+ MC=       11000  ENERGIA =  -5712.0000000000000      MAGNE =       -2568
+ MC=       12000  ENERGIA =  -5792.0000000000000      MAGNE =       -2778
+ MC=       13000  ENERGIA =  -5948.0000000000000      MAGNE =       -2788
+ MC=       14000  ENERGIA =  -5892.0000000000000      MAGNE =       -2298
+ MC=       15000  ENERGIA =  -5512.0000000000000      MAGNE =       -1910
+ MC=       16000  ENERGIA =  -5960.0000000000000      MAGNE =       -2948
+ MC=       17000  ENERGIA =  -5768.0000000000000      MAGNE =       -1716
+ MC=       18000  ENERGIA =  -6128.0000000000000      MAGNE =       -3060
+ MC=       19000  ENERGIA =  -5872.0000000000000      MAGNE =       -2778
+ MC=       20000  ENERGIA =  -5688.0000000000000      MAGNE =       -2340
+ 
+ Mon Nov 16 17:31:08 2026                                        
+ 
+ CPUTIME =    6.95312500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:31:11 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.8999999999999999      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -3144.0000000000000      MAGNE =         314
+ MC=        2000  ENERGIA =  -3512.0000000000000      MAGNE =         -46
+ MC=        3000  ENERGIA =  -3236.0000000000000      MAGNE =        -288
+ MC=        4000  ENERGIA =  -3572.0000000000000      MAGNE =          42
+ MC=        5000  ENERGIA =  -3652.0000000000000      MAGNE =         600
+ MC=        6000  ENERGIA =  -3652.0000000000000      MAGNE =         234
+ MC=        7000  ENERGIA =  -3552.0000000000000      MAGNE =          14
+ MC=        8000  ENERGIA =  -3436.0000000000000      MAGNE =          90
+ MC=        9000  ENERGIA =  -3488.0000000000000      MAGNE =        -188
+ MC=       10000  ENERGIA =  -3464.0000000000000      MAGNE =        -134
+ MC=       11000  ENERGIA =  -3508.0000000000000      MAGNE =          -2
+ MC=       12000  ENERGIA =  -3736.0000000000000      MAGNE =          64
+ MC=       13000  ENERGIA =  -3492.0000000000000      MAGNE =         702
+ MC=       14000  ENERGIA =  -3480.0000000000000      MAGNE =         320
+ MC=       15000  ENERGIA =  -3624.0000000000000      MAGNE =        -384
+ MC=       16000  ENERGIA =  -3580.0000000000000      MAGNE =         128
+ MC=       17000  ENERGIA =  -3440.0000000000000      MAGNE =         356
+ MC=       18000  ENERGIA =  -3620.0000000000000      MAGNE =          88
+ MC=       19000  ENERGIA =  -3488.0000000000000      MAGNE =        -184
+ MC=       20000  ENERGIA =  -3540.0000000000000      MAGNE =         -94
+ 
+ Mon Nov 16 17:31:22 2026                                        
+ 
+ CPUTIME =    6.95312500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:34:01 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =   0.80000000000000004      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        2000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        3000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        4000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        5000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        6000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        7000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        8000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        9000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       10000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       11000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       12000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       13000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       14000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       15000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       16000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       17000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       18000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       19000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       20000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ 
+ Mon Nov 16 17:34:04 2026                                        
+ 
+ CPUTIME =    2.26562500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:34:06 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.1000000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -6412.0000000000000      MAGNE =         130
+ MC=        2000  ENERGIA =  -6312.0000000000000      MAGNE =        -482
+ MC=        3000  ENERGIA =  -6256.0000000000000      MAGNE =         874
+ MC=        4000  ENERGIA =  -6460.0000000000000      MAGNE =         700
+ MC=        5000  ENERGIA =  -6460.0000000000000      MAGNE =         772
+ MC=        6000  ENERGIA =  -6552.0000000000000      MAGNE =        2018
+ MC=        7000  ENERGIA =  -6892.0000000000000      MAGNE =        3610
+ MC=        8000  ENERGIA =  -6756.0000000000000      MAGNE =        3578
+ MC=        9000  ENERGIA =  -6956.0000000000000      MAGNE =        3680
+ MC=       10000  ENERGIA =  -6920.0000000000000      MAGNE =        3624
+ MC=       11000  ENERGIA =  -6884.0000000000000      MAGNE =        3592
+ MC=       12000  ENERGIA =  -6720.0000000000000      MAGNE =        3512
+ MC=       13000  ENERGIA =  -6800.0000000000000      MAGNE =        3584
+ MC=       14000  ENERGIA =  -6776.0000000000000      MAGNE =        3508
+ MC=       15000  ENERGIA =  -7000.0000000000000      MAGNE =        3620
+ MC=       16000  ENERGIA =  -6584.0000000000000      MAGNE =        3466
+ MC=       17000  ENERGIA =  -7028.0000000000000      MAGNE =        3618
+ MC=       18000  ENERGIA =  -6740.0000000000000      MAGNE =        3538
+ MC=       19000  ENERGIA =  -6856.0000000000000      MAGNE =        3662
+ MC=       20000  ENERGIA =  -6800.0000000000000      MAGNE =        3570
+ 
+ Mon Nov 16 17:34:08 2026                                        
+ 
+ CPUTIME =    2.40625000    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:34:10 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.2690000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -5420.0000000000000      MAGNE =       -1352
+ MC=        2000  ENERGIA =  -5464.0000000000000      MAGNE =        -104
+ MC=        3000  ENERGIA =  -5888.0000000000000      MAGNE =       -3006
+ MC=        4000  ENERGIA =  -5920.0000000000000      MAGNE =       -2440
+ MC=        5000  ENERGIA =  -5880.0000000000000      MAGNE =       -2640
+ MC=        6000  ENERGIA =  -5940.0000000000000      MAGNE =       -3016
+ MC=        7000  ENERGIA =  -6172.0000000000000      MAGNE =       -2976
+ MC=        8000  ENERGIA =  -5876.0000000000000      MAGNE =       -2730
+ MC=        9000  ENERGIA =  -5544.0000000000000      MAGNE =       -2414
+ MC=       10000  ENERGIA =  -5788.0000000000000      MAGNE =       -2728
+ MC=       11000  ENERGIA =  -5712.0000000000000      MAGNE =       -2568
+ MC=       12000  ENERGIA =  -5792.0000000000000      MAGNE =       -2778
+ MC=       13000  ENERGIA =  -5948.0000000000000      MAGNE =       -2788
+ MC=       14000  ENERGIA =  -5892.0000000000000      MAGNE =       -2298
+ MC=       15000  ENERGIA =  -5512.0000000000000      MAGNE =       -1910
+ MC=       16000  ENERGIA =  -5960.0000000000000      MAGNE =       -2948
+ MC=       17000  ENERGIA =  -5768.0000000000000      MAGNE =       -1716
+ MC=       18000  ENERGIA =  -6128.0000000000000      MAGNE =       -3060
+ MC=       19000  ENERGIA =  -5872.0000000000000      MAGNE =       -2778
+ MC=       20000  ENERGIA =  -5688.0000000000000      MAGNE =       -2340
+ 
+ Mon Nov 16 17:34:13 2026                                        
+ 
+ CPUTIME =    2.79687500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:34:15 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.8999999999999999      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -3144.0000000000000      MAGNE =         314
+ MC=        2000  ENERGIA =  -3512.0000000000000      MAGNE =         -46
+ MC=        3000  ENERGIA =  -3236.0000000000000      MAGNE =        -288
+ MC=        4000  ENERGIA =  -3572.0000000000000      MAGNE =          42
+ MC=        5000  ENERGIA =  -3652.0000000000000      MAGNE =         600
+ MC=        6000  ENERGIA =  -3652.0000000000000      MAGNE =         234
+ MC=        7000  ENERGIA =  -3552.0000000000000      MAGNE =          14
+ MC=        8000  ENERGIA =  -3436.0000000000000      MAGNE =          90
+ MC=        9000  ENERGIA =  -3488.0000000000000      MAGNE =        -188
+ MC=       10000  ENERGIA =  -3464.0000000000000      MAGNE =        -134
+ MC=       11000  ENERGIA =  -3508.0000000000000      MAGNE =          -2
+ MC=       12000  ENERGIA =  -3736.0000000000000      MAGNE =          64
+ MC=       13000  ENERGIA =  -3492.0000000000000      MAGNE =         702
+ MC=       14000  ENERGIA =  -3480.0000000000000      MAGNE =         320
+ MC=       15000  ENERGIA =  -3624.0000000000000      MAGNE =        -384
+ MC=       16000  ENERGIA =  -3580.0000000000000      MAGNE =         128
+ MC=       17000  ENERGIA =  -3440.0000000000000      MAGNE =         356
+ MC=       18000  ENERGIA =  -3620.0000000000000      MAGNE =          88
+ MC=       19000  ENERGIA =  -3488.0000000000000      MAGNE =        -184
+ MC=       20000  ENERGIA =  -3540.0000000000000      MAGNE =         -94
+ 
+ Mon Nov 16 17:34:19 2026                                        
+ 
+ CPUTIME =    3.12500000    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:41:08 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =   0.80000000000000004      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        2000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        3000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        4000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        5000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        6000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        7000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        8000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        9000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       10000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       11000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       12000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       13000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       14000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       15000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       16000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       17000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       18000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       19000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       20000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ 
+ Mon Nov 16 17:41:11 2026                                        
+ 
+ CPUTIME =    2.17187500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:41:13 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.1000000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -6412.0000000000000      MAGNE =         130
+ MC=        2000  ENERGIA =  -6312.0000000000000      MAGNE =        -482
+ MC=        3000  ENERGIA =  -6256.0000000000000      MAGNE =         874
+ MC=        4000  ENERGIA =  -6460.0000000000000      MAGNE =         700
+ MC=        5000  ENERGIA =  -6460.0000000000000      MAGNE =         772
+ MC=        6000  ENERGIA =  -6552.0000000000000      MAGNE =        2018
+ MC=        7000  ENERGIA =  -6892.0000000000000      MAGNE =        3610
+ MC=        8000  ENERGIA =  -6756.0000000000000      MAGNE =        3578
+ MC=        9000  ENERGIA =  -6956.0000000000000      MAGNE =        3680
+ MC=       10000  ENERGIA =  -6920.0000000000000      MAGNE =        3624
+ MC=       11000  ENERGIA =  -6884.0000000000000      MAGNE =        3592
+ MC=       12000  ENERGIA =  -6720.0000000000000      MAGNE =        3512
+ MC=       13000  ENERGIA =  -6800.0000000000000      MAGNE =        3584
+ MC=       14000  ENERGIA =  -6776.0000000000000      MAGNE =        3508
+ MC=       15000  ENERGIA =  -7000.0000000000000      MAGNE =        3620
+ MC=       16000  ENERGIA =  -6584.0000000000000      MAGNE =        3466
+ MC=       17000  ENERGIA =  -7028.0000000000000      MAGNE =        3618
+ MC=       18000  ENERGIA =  -6740.0000000000000      MAGNE =        3538
+ MC=       19000  ENERGIA =  -6856.0000000000000      MAGNE =        3662
+ MC=       20000  ENERGIA =  -6800.0000000000000      MAGNE =        3570
+ 
+ Mon Nov 16 17:41:16 2026                                        
+ 
+ CPUTIME =    2.56250000    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:41:18 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.2690000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -5420.0000000000000      MAGNE =       -1352
+ MC=        2000  ENERGIA =  -5464.0000000000000      MAGNE =        -104
+ MC=        3000  ENERGIA =  -5888.0000000000000      MAGNE =       -3006
+ MC=        4000  ENERGIA =  -5920.0000000000000      MAGNE =       -2440
+ MC=        5000  ENERGIA =  -5880.0000000000000      MAGNE =       -2640
+ MC=        6000  ENERGIA =  -5940.0000000000000      MAGNE =       -3016
+ MC=        7000  ENERGIA =  -6172.0000000000000      MAGNE =       -2976
+ MC=        8000  ENERGIA =  -5876.0000000000000      MAGNE =       -2730
+ MC=        9000  ENERGIA =  -5544.0000000000000      MAGNE =       -2414
+ MC=       10000  ENERGIA =  -5788.0000000000000      MAGNE =       -2728
+ MC=       11000  ENERGIA =  -5712.0000000000000      MAGNE =       -2568
+ MC=       12000  ENERGIA =  -5792.0000000000000      MAGNE =       -2778
+ MC=       13000  ENERGIA =  -5948.0000000000000      MAGNE =       -2788
+ MC=       14000  ENERGIA =  -5892.0000000000000      MAGNE =       -2298
+ MC=       15000  ENERGIA =  -5512.0000000000000      MAGNE =       -1910
+ MC=       16000  ENERGIA =  -5960.0000000000000      MAGNE =       -2948
+ MC=       17000  ENERGIA =  -5768.0000000000000      MAGNE =       -1716
+ MC=       18000  ENERGIA =  -6128.0000000000000      MAGNE =       -3060
+ MC=       19000  ENERGIA =  -5872.0000000000000      MAGNE =       -2778
+ MC=       20000  ENERGIA =  -5688.0000000000000      MAGNE =       -2340
+ 
+ Mon Nov 16 17:41:21 2026                                        
+ 
+ CPUTIME =    2.76562500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:41:23 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 64
+ 
+ L =           64 TEMP =    2.8999999999999999      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -152.00000000000000      MAGNE =         -34
+ MC=        1000  ENERGIA =  -3144.0000000000000      MAGNE =         314
+ MC=        2000  ENERGIA =  -3512.0000000000000      MAGNE =         -46
+ MC=        3000  ENERGIA =  -3236.0000000000000      MAGNE =        -288
+ MC=        4000  ENERGIA =  -3572.0000000000000      MAGNE =          42
+ MC=        5000  ENERGIA =  -3652.0000000000000      MAGNE =         600
+ MC=        6000  ENERGIA =  -3652.0000000000000      MAGNE =         234
+ MC=        7000  ENERGIA =  -3552.0000000000000      MAGNE =          14
+ MC=        8000  ENERGIA =  -3436.0000000000000      MAGNE =          90
+ MC=        9000  ENERGIA =  -3488.0000000000000      MAGNE =        -188
+ MC=       10000  ENERGIA =  -3464.0000000000000      MAGNE =        -134
+ MC=       11000  ENERGIA =  -3508.0000000000000      MAGNE =          -2
+ MC=       12000  ENERGIA =  -3736.0000000000000      MAGNE =          64
+ MC=       13000  ENERGIA =  -3492.0000000000000      MAGNE =         702
+ MC=       14000  ENERGIA =  -3480.0000000000000      MAGNE =         320
+ MC=       15000  ENERGIA =  -3624.0000000000000      MAGNE =        -384
+ MC=       16000  ENERGIA =  -3580.0000000000000      MAGNE =         128
+ MC=       17000  ENERGIA =  -3440.0000000000000      MAGNE =         356
+ MC=       18000  ENERGIA =  -3620.0000000000000      MAGNE =          88
+ MC=       19000  ENERGIA =  -3488.0000000000000      MAGNE =        -184
+ MC=       20000  ENERGIA =  -3540.0000000000000      MAGNE =         -94
+ 
+ Mon Nov 16 17:41:26 2026                                        
+ 
+ CPUTIME =    3.20312500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:44:56 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 128
+ 
+ L =          128 TEMP =   0.69999999999999996      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -392.00000000000000      MAGNE =         -68
+ MC=        1000  ENERGIA =  -32036.000000000000      MAGNE =          38
+ MC=        2000  ENERGIA =  -32176.000000000000      MAGNE =        -350
+ MC=        3000  ENERGIA =  -32200.000000000000      MAGNE =         -76
+ MC=        4000  ENERGIA =  -32172.000000000000      MAGNE =       -1204
+ MC=        5000  ENERGIA =  -32200.000000000000      MAGNE =        -984
+ MC=        6000  ENERGIA =  -32196.000000000000      MAGNE =       -1116
+ MC=        7000  ENERGIA =  -32220.000000000000      MAGNE =        -466
+ MC=        8000  ENERGIA =  -32212.000000000000      MAGNE =        -294
+ MC=        9000  ENERGIA =  -32192.000000000000      MAGNE =         320
+ MC=       10000  ENERGIA =  -32212.000000000000      MAGNE =         186
+ MC=       11000  ENERGIA =  -32204.000000000000      MAGNE =        -298
+ MC=       12000  ENERGIA =  -32196.000000000000      MAGNE =        -466
+ MC=       13000  ENERGIA =  -32196.000000000000      MAGNE =        -306
+ MC=       14000  ENERGIA =  -32212.000000000000      MAGNE =        -890
+ MC=       15000  ENERGIA =  -32208.000000000000      MAGNE =        -538
+ MC=       16000  ENERGIA =  -32196.000000000000      MAGNE =        -928
+ MC=       17000  ENERGIA =  -32192.000000000000      MAGNE =       -1416
+ MC=       18000  ENERGIA =  -32196.000000000000      MAGNE =       -2044
+ MC=       19000  ENERGIA =  -32192.000000000000      MAGNE =       -2090
+ MC=       20000  ENERGIA =  -32180.000000000000      MAGNE =       -1606
+ 
+ Mon Nov 16 17:45:05 2026                                        
+ 
+ CPUTIME =    9.51562500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:45:07 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 128
+ 
+ L =          128 TEMP =    2.0000000000000000      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -392.00000000000000      MAGNE =         -68
+ MC=        1000  ENERGIA =  -27524.000000000000      MAGNE =       -5136
+ MC=        2000  ENERGIA =  -28316.000000000000      MAGNE =       -9088
+ MC=        3000  ENERGIA =  -27692.000000000000      MAGNE =      -10032
+ MC=        4000  ENERGIA =  -28192.000000000000      MAGNE =      -12488
+ MC=        5000  ENERGIA =  -28316.000000000000      MAGNE =      -14764
+ MC=        6000  ENERGIA =  -28700.000000000000      MAGNE =      -14968
+ MC=        7000  ENERGIA =  -28536.000000000000      MAGNE =      -14920
+ MC=        8000  ENERGIA =  -28864.000000000000      MAGNE =      -15080
+ MC=        9000  ENERGIA =  -28736.000000000000      MAGNE =      -15030
+ MC=       10000  ENERGIA =  -28420.000000000000      MAGNE =      -14876
+ MC=       11000  ENERGIA =  -28744.000000000000      MAGNE =      -14998
+ MC=       12000  ENERGIA =  -28348.000000000000      MAGNE =      -14740
+ MC=       13000  ENERGIA =  -28620.000000000000      MAGNE =      -14882
+ MC=       14000  ENERGIA =  -28496.000000000000      MAGNE =      -14916
+ MC=       15000  ENERGIA =  -28620.000000000000      MAGNE =      -14950
+ MC=       16000  ENERGIA =  -28328.000000000000      MAGNE =      -14784
+ MC=       17000  ENERGIA =  -28388.000000000000      MAGNE =      -14904
+ MC=       18000  ENERGIA =  -28224.000000000000      MAGNE =      -14768
+ MC=       19000  ENERGIA =  -28464.000000000000      MAGNE =      -14996
+ MC=       20000  ENERGIA =  -28544.000000000000      MAGNE =      -14918
+ 
+ Mon Nov 16 17:45:18 2026                                        
+ 
+ CPUTIME =    10.3906250    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:45:20 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 128
+ 
+ L =          128 TEMP =    2.2690000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -392.00000000000000      MAGNE =         -68
+ MC=        1000  ENERGIA =  -22868.000000000000      MAGNE =       -5242
+ MC=        2000  ENERGIA =  -22636.000000000000      MAGNE =       -8710
+ MC=        3000  ENERGIA =  -23288.000000000000      MAGNE =       -9372
+ MC=        4000  ENERGIA =  -23164.000000000000      MAGNE =       -9890
+ MC=        5000  ENERGIA =  -23448.000000000000      MAGNE =      -10738
+ MC=        6000  ENERGIA =  -23080.000000000000      MAGNE =       -8802
+ MC=        7000  ENERGIA =  -23680.000000000000      MAGNE =       -8644
+ MC=        8000  ENERGIA =  -23372.000000000000      MAGNE =       -7622
+ MC=        9000  ENERGIA =  -22588.000000000000      MAGNE =       -4370
+ MC=       10000  ENERGIA =  -22436.000000000000      MAGNE =       -4486
+ MC=       11000  ENERGIA =  -22400.000000000000      MAGNE =        3778
+ MC=       12000  ENERGIA =  -23208.000000000000      MAGNE =        7026
+ MC=       13000  ENERGIA =  -22536.000000000000      MAGNE =        5568
+ MC=       14000  ENERGIA =  -23092.000000000000      MAGNE =        7572
+ MC=       15000  ENERGIA =  -23180.000000000000      MAGNE =        9208
+ MC=       16000  ENERGIA =  -23528.000000000000      MAGNE =       10612
+ MC=       17000  ENERGIA =  -23468.000000000000      MAGNE =       10070
+ MC=       18000  ENERGIA =  -24500.000000000000      MAGNE =       12262
+ MC=       19000  ENERGIA =  -24080.000000000000      MAGNE =       11256
+ MC=       20000  ENERGIA =  -23920.000000000000      MAGNE =       10092
+ 
+ Mon Nov 16 17:45:33 2026                                        
+ 
+ CPUTIME =    11.8281250    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:45:35 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 128
+ 
+ L =          128 TEMP =    8.0000000000000000      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -392.00000000000000      MAGNE =         -68
+ MC=        1000  ENERGIA =  -4052.0000000000000      MAGNE =        -218
+ MC=        2000  ENERGIA =  -4336.0000000000000      MAGNE =         308
+ MC=        3000  ENERGIA =  -4316.0000000000000      MAGNE =        -134
+ MC=        4000  ENERGIA =  -3972.0000000000000      MAGNE =        -104
+ MC=        5000  ENERGIA =  -4252.0000000000000      MAGNE =         -26
+ MC=        6000  ENERGIA =  -4188.0000000000000      MAGNE =         -96
+ MC=        7000  ENERGIA =  -4224.0000000000000      MAGNE =         128
+ MC=        8000  ENERGIA =  -4380.0000000000000      MAGNE =          50
+ MC=        9000  ENERGIA =  -4456.0000000000000      MAGNE =          70
+ MC=       10000  ENERGIA =  -4420.0000000000000      MAGNE =        -102
+ MC=       11000  ENERGIA =  -4024.0000000000000      MAGNE =         174
+ MC=       12000  ENERGIA =  -4336.0000000000000      MAGNE =         232
+ MC=       13000  ENERGIA =  -4316.0000000000000      MAGNE =        -114
+ MC=       14000  ENERGIA =  -4352.0000000000000      MAGNE =         204
+ MC=       15000  ENERGIA =  -4336.0000000000000      MAGNE =         236
+ MC=       16000  ENERGIA =  -3996.0000000000000      MAGNE =        -104
+ MC=       17000  ENERGIA =  -3976.0000000000000      MAGNE =        -288
+ MC=       18000  ENERGIA =  -4208.0000000000000      MAGNE =           6
+ MC=       19000  ENERGIA =  -4588.0000000000000      MAGNE =         178
+ MC=       20000  ENERGIA =  -4080.0000000000000      MAGNE =          74
+ 
+ Mon Nov 16 17:45:46 2026                                        
+ 
+ CPUTIME =    10.6093750    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:47:23 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 128
+ 
+ L =          128 TEMP =   0.69999999999999996      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -392.00000000000000      MAGNE =         -68
+ MC=        1000  ENERGIA =  -32036.000000000000      MAGNE =          38
+ MC=        2000  ENERGIA =  -32176.000000000000      MAGNE =        -350
+ MC=        3000  ENERGIA =  -32200.000000000000      MAGNE =         -76
+ MC=        4000  ENERGIA =  -32172.000000000000      MAGNE =       -1204
+ MC=        5000  ENERGIA =  -32200.000000000000      MAGNE =        -984
+ MC=        6000  ENERGIA =  -32196.000000000000      MAGNE =       -1116
+ MC=        7000  ENERGIA =  -32220.000000000000      MAGNE =        -466
+ MC=        8000  ENERGIA =  -32212.000000000000      MAGNE =        -294
+ MC=        9000  ENERGIA =  -32192.000000000000      MAGNE =         320
+ MC=       10000  ENERGIA =  -32212.000000000000      MAGNE =         186
+ MC=       11000  ENERGIA =  -32204.000000000000      MAGNE =        -298
+ MC=       12000  ENERGIA =  -32196.000000000000      MAGNE =        -466
+ MC=       13000  ENERGIA =  -32196.000000000000      MAGNE =        -306
+ MC=       14000  ENERGIA =  -32212.000000000000      MAGNE =        -890
+ MC=       15000  ENERGIA =  -32208.000000000000      MAGNE =        -538
+ MC=       16000  ENERGIA =  -32196.000000000000      MAGNE =        -928
+ MC=       17000  ENERGIA =  -32192.000000000000      MAGNE =       -1416
+ MC=       18000  ENERGIA =  -32196.000000000000      MAGNE =       -2044
+ MC=       19000  ENERGIA =  -32192.000000000000      MAGNE =       -2090
+ MC=       20000  ENERGIA =  -32180.000000000000      MAGNE =       -1606
+ 
+ Mon Nov 16 17:47:32 2026                                        
+ 
+ CPUTIME =    9.34375000    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:47:34 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 128
+ 
+ L =          128 TEMP =    2.0000000000000000      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -392.00000000000000      MAGNE =         -68
+ MC=        1000  ENERGIA =  -27524.000000000000      MAGNE =       -5136
+ MC=        2000  ENERGIA =  -28316.000000000000      MAGNE =       -9088
+ MC=        3000  ENERGIA =  -27692.000000000000      MAGNE =      -10032
+ MC=        4000  ENERGIA =  -28192.000000000000      MAGNE =      -12488
+ MC=        5000  ENERGIA =  -28316.000000000000      MAGNE =      -14764
+ MC=        6000  ENERGIA =  -28700.000000000000      MAGNE =      -14968
+ MC=        7000  ENERGIA =  -28536.000000000000      MAGNE =      -14920
+ MC=        8000  ENERGIA =  -28864.000000000000      MAGNE =      -15080
+ MC=        9000  ENERGIA =  -28736.000000000000      MAGNE =      -15030
+ MC=       10000  ENERGIA =  -28420.000000000000      MAGNE =      -14876
+ MC=       11000  ENERGIA =  -28744.000000000000      MAGNE =      -14998
+ MC=       12000  ENERGIA =  -28348.000000000000      MAGNE =      -14740
+ MC=       13000  ENERGIA =  -28620.000000000000      MAGNE =      -14882
+ MC=       14000  ENERGIA =  -28496.000000000000      MAGNE =      -14916
+ MC=       15000  ENERGIA =  -28620.000000000000      MAGNE =      -14950
+ MC=       16000  ENERGIA =  -28328.000000000000      MAGNE =      -14784
+ MC=       17000  ENERGIA =  -28388.000000000000      MAGNE =      -14904
+ MC=       18000  ENERGIA =  -28224.000000000000      MAGNE =      -14768
+ MC=       19000  ENERGIA =  -28464.000000000000      MAGNE =      -14996
+ MC=       20000  ENERGIA =  -28544.000000000000      MAGNE =      -14918
+ 
+ Mon Nov 16 17:47:45 2026                                        
+ 
+ CPUTIME =    10.4687500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:47:47 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 128
+ 
+ L =          128 TEMP =    2.2690000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -392.00000000000000      MAGNE =         -68
+ MC=        1000  ENERGIA =  -22868.000000000000      MAGNE =       -5242
+ MC=        2000  ENERGIA =  -22636.000000000000      MAGNE =       -8710
+ MC=        3000  ENERGIA =  -23288.000000000000      MAGNE =       -9372
+ MC=        4000  ENERGIA =  -23164.000000000000      MAGNE =       -9890
+ MC=        5000  ENERGIA =  -23448.000000000000      MAGNE =      -10738
+ MC=        6000  ENERGIA =  -23080.000000000000      MAGNE =       -8802
+ MC=        7000  ENERGIA =  -23680.000000000000      MAGNE =       -8644
+ MC=        8000  ENERGIA =  -23372.000000000000      MAGNE =       -7622
+ MC=        9000  ENERGIA =  -22588.000000000000      MAGNE =       -4370
+ MC=       10000  ENERGIA =  -22436.000000000000      MAGNE =       -4486
+ MC=       11000  ENERGIA =  -22400.000000000000      MAGNE =        3778
+ MC=       12000  ENERGIA =  -23208.000000000000      MAGNE =        7026
+ MC=       13000  ENERGIA =  -22536.000000000000      MAGNE =        5568
+ MC=       14000  ENERGIA =  -23092.000000000000      MAGNE =        7572
+ MC=       15000  ENERGIA =  -23180.000000000000      MAGNE =        9208
+ MC=       16000  ENERGIA =  -23528.000000000000      MAGNE =       10612
+ MC=       17000  ENERGIA =  -23468.000000000000      MAGNE =       10070
+ MC=       18000  ENERGIA =  -24500.000000000000      MAGNE =       12262
+ MC=       19000  ENERGIA =  -24080.000000000000      MAGNE =       11256
+ MC=       20000  ENERGIA =  -23920.000000000000      MAGNE =       10092
+ 
+ Mon Nov 16 17:48:01 2026                                        
+ 
+ CPUTIME =    13.3281250    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:48:03 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 128
+ 
+ L =          128 TEMP =    2.6000000000000001      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -392.00000000000000      MAGNE =         -68
+ MC=        1000  ENERGIA =  -17048.000000000000      MAGNE =        -408
+ MC=        2000  ENERGIA =  -16636.000000000000      MAGNE =         -50
+ MC=        3000  ENERGIA =  -16880.000000000000      MAGNE =         524
+ MC=        4000  ENERGIA =  -16944.000000000000      MAGNE =         824
+ MC=        5000  ENERGIA =  -16516.000000000000      MAGNE =         492
+ MC=        6000  ENERGIA =  -16744.000000000000      MAGNE =         510
+ MC=        7000  ENERGIA =  -16972.000000000000      MAGNE =        -782
+ MC=        8000  ENERGIA =  -16600.000000000000      MAGNE =       -1232
+ MC=        9000  ENERGIA =  -16748.000000000000      MAGNE =         828
+ MC=       10000  ENERGIA =  -16968.000000000000      MAGNE =         558
+ MC=       11000  ENERGIA =  -16760.000000000000      MAGNE =         334
+ MC=       12000  ENERGIA =  -16288.000000000000      MAGNE =        -386
+ MC=       13000  ENERGIA =  -17200.000000000000      MAGNE =       -1146
+ MC=       14000  ENERGIA =  -16460.000000000000      MAGNE =        -466
+ MC=       15000  ENERGIA =  -16868.000000000000      MAGNE =       -1358
+ MC=       16000  ENERGIA =  -17100.000000000000      MAGNE =          84
+ MC=       17000  ENERGIA =  -16812.000000000000      MAGNE =        1802
+ MC=       18000  ENERGIA =  -16772.000000000000      MAGNE =        -520
+ MC=       19000  ENERGIA =  -16576.000000000000      MAGNE =        1312
+ MC=       20000  ENERGIA =  -16992.000000000000      MAGNE =        -808
+ 
+ Mon Nov 16 17:48:17 2026                                        
+ 
+ CPUTIME =    13.3281250    
+ 
+ =========================
+ 
+ 
+ =========================
+ Mon Nov 16 17:48:19 2026
+ C:\Users\PC\Documents\PractiquesFenomens\P3\PP3\IsingSeq.exe 128
+ 
+ L =          128 TEMP =    8.0000000000000000      MCTOT=        20000 SEED =     42302353
+ =========================
+ 
+ MC=           0  ENERGIA =  -392.00000000000000      MAGNE =         -68
+ MC=        1000  ENERGIA =  -4052.0000000000000      MAGNE =        -218
+ MC=        2000  ENERGIA =  -4336.0000000000000      MAGNE =         308
+ MC=        3000  ENERGIA =  -4316.0000000000000      MAGNE =        -134
+ MC=        4000  ENERGIA =  -3972.0000000000000      MAGNE =        -104
+ MC=        5000  ENERGIA =  -4252.0000000000000      MAGNE =         -26
+ MC=        6000  ENERGIA =  -4188.0000000000000      MAGNE =         -96
+ MC=        7000  ENERGIA =  -4224.0000000000000      MAGNE =         128
+ MC=        8000  ENERGIA =  -4380.0000000000000      MAGNE =          50
+ MC=        9000  ENERGIA =  -4456.0000000000000      MAGNE =          70
+ MC=       10000  ENERGIA =  -4420.0000000000000      MAGNE =        -102
+ MC=       11000  ENERGIA =  -4024.0000000000000      MAGNE =         174
+ MC=       12000  ENERGIA =  -4336.0000000000000      MAGNE =         232
+ MC=       13000  ENERGIA =  -4316.0000000000000      MAGNE =        -114
+ MC=       14000  ENERGIA =  -4352.0000000000000      MAGNE =         204
+ MC=       15000  ENERGIA =  -4336.0000000000000      MAGNE =         236
+ MC=       16000  ENERGIA =  -3996.0000000000000      MAGNE =        -104
+ MC=       17000  ENERGIA =  -3976.0000000000000      MAGNE =        -288
+ MC=       18000  ENERGIA =  -4208.0000000000000      MAGNE =           6
+ MC=       19000  ENERGIA =  -4588.0000000000000      MAGNE =         178
+ MC=       20000  ENERGIA =  -4080.0000000000000      MAGNE =          74
+ 
+ Mon Nov 16 17:48:30 2026                                        
+ 
+ CPUTIME =    10.8906250    
+ 
+ =========================
+ 
