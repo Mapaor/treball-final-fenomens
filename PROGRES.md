@@ -3,6 +3,16 @@
 - Temperatures: 1.8, 2.0, 2.2692, 3.0, 3.5
 - Gràfics en matplotlib
 
+## Gestionar entorn virtual
+
+python -m venv .venv
+
+.venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
+
+Per comprovar: python -c "import sys; print(sys.executable)"
+
 # PROGRES
 
 ## 1.1
