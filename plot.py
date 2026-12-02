@@ -48,4 +48,5 @@ ax2.grid(True, linestyle='--', alpha=0.6)
 
 # 4. Finalize and save
 plt.tight_layout() # Prevents labels from overlapping
-plt.savefig('epsilon.m.1.png', dpi=300, bbox_inches='tight')
+temp_str = f'{temp:.3f}'.replace('.', '_')
+plt.savefig(f'epsilon_m_T{temp_str}.png', dpi=300, bbox_inches='tight')
