@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import argparse
 
 # Optional: Enable LaTeX rendering for standard physics typography
 plt.rcParams.update({
@@ -11,16 +12,19 @@ plt.rcParams.update({
     "legend.fontsize": 10,
 })
 
+# Input del fitxer python és la temperatura
+parser = argparse.ArgumentParser()
+parser.add_argument("temp", type=float)
+temp = parser.parse_args().temp
 
-# Carrego les dades amb np.load
-temp = float(input("Enter the temperature (e.g., 1.000): "))
+# Carrego les dades dp amb np.load
 filename = f'resultsSeq/SIM-L64-TEMP{temp:.3f}_EM.seq'
 
 try:
     # Fem servir usecols per agafar certes columnes (index 0 es la primera columna)
     P, E, Mag, N  = np.loadtxt(
-        filename, 
-        usecols=(0, 1, 2, 3), 
+        filename,
+        usecols=(0, 1, 2, 3),
         unpack=True #converteix les columnes seleccionades en llistes np.array
     )
 except OSError:
