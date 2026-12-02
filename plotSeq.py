@@ -12,13 +12,16 @@ plt.rcParams.update({
     "legend.fontsize": 10,
 })
 
-# Input del fitxer python és la temperatura
+# Inputs (L i T)
 parser = argparse.ArgumentParser()
+parser.add_argument("L", type=int)
 parser.add_argument("temp", type=float)
-temp = parser.parse_args().temp
+args = parser.parse_args()
+L = args.L
+temp = args.temp
 
-# Carrego les dades dp amb np.load
-filename = f'resultsSeq/SIM-L64-TEMP{temp:.3f}_EM.seq'
+# Carrego les dades (els resultats de IsingSeq)
+filename = f'resultsSeq/SIM-L{L}-TEMP{temp:.3f}_EM.seq'
 
 try:
     # Fem servir usecols per agafar certes columnes (index 0 es la primera columna)
@@ -27,15 +30,15 @@ try:
         usecols=(0, 1, 2, 3),
         unpack=True #converteix les columnes seleccionades en llistes np.array
     )
-except OSError:
-    print(f"Error: File {filename} not found. Ensure the path is correct.")
+except OSError as error:
+    parser.error(f"No s'ha pogut llegir {filename}: {error}")
 
 # Opero amb columnes
-N = 64 * 64  # System size
+N = L * L  # System size
 
 # Faig els grafics
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7, 8), sharex=True)
-fig.suptitle(rf'$L = 64,\ T = {temp:.3f}$', fontsize=14)
+fig.suptitle(rf'$L = {L},\ T = {temp:.3f}$', fontsize=14)
 
 # Top subplot: Susceptibilitat
 ax1.plot(P, E/N, marker='o', markersize=0.23, linestyle='None', color='blue')
@@ -55,4 +58,4 @@ ax2.grid(True, linestyle='--', alpha=0.6)
 # 4. Finalize and save
 plt.tight_layout() # Prevents labels from overlapping
 temp_str = f'{temp:.3f}'.replace('.', '_')
-plt.savefig(f'1.1/epsilon_m_T{temp_str}.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'1.1/epsilon_m_L{L}_T{temp_str}.png', dpi=300, bbox_inches='tight')

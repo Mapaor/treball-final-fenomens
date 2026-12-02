@@ -18,7 +18,7 @@ Push-Location $ProjectDir
 try {
     foreach ($L in $LValues) {
         foreach ($Temperature in $Temperatures) {
-            Write-Host "Executant IsingSeq: L=$L, T=$Temperature"
+            Write-Host "Executant IsingSeq per L=$L, T=$Temperature"
             & $Exe $L $Temperature $MCTOT $Seed
             if ($LASTEXITCODE -ne 0) {
                 throw "IsingSeq.exe ha fallat (exit code $LASTEXITCODE) per L=$L, T=$Temperature."
