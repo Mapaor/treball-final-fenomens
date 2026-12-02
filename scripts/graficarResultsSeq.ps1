@@ -1,11 +1,11 @@
 # Parametres
-$LValues = @(64)
-$Temperatures = @(1.0)
+$LValues = @(32)
+$Temperatures = @(6.0)
 
 $ProjectDir = Split-Path -Parent $PSScriptRoot
 $PlotScript = Join-Path $ProjectDir 'plotSeq.py'
 
-if (-not (Test-Path $PlotScript)) {
+if (-not (Test-Path $PlotScript -PathType Leaf)) {
     throw "No s'ha trobat el script Python: $PlotScript"
 }
 
