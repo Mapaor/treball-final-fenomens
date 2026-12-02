@@ -13,6 +13,12 @@ Push-Location $ProjectDir
 try {
     foreach ($L in $LValues) {
         foreach ($Temperature in $Temperatures) {
+            $TemperatureString = '{0:F3}' -f $Temperature
+            $ResultFile = Join-Path $ProjectDir "resultsSeq/SIM-L$L-TEMP${TemperatureString}_EM.seq"
+            if (-not (Test-Path $ResultFile -PathType Leaf)) {
+                throw "No s'ha trobar cap fitxer de resultats per L=$L, T=$Temperature."
+            }
+
             Write-Host "Graficant resultats per L=$L, T=$Temperature"
             & python $PlotScript $L $Temperature
             if ($LASTEXITCODE -ne 0) {
