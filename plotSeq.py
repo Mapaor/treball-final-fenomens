@@ -41,14 +41,14 @@ fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7, 8), sharex=True)
 fig.suptitle(rf'$L = {L},\ T = {temp:.3f}$', fontsize=14)
 
 # Top subplot: Susceptibilitat
-ax1.plot(P, E/N, marker='o', markersize=2, linestyle='None', color='blue')
+ax1.plot(P, E/N, marker='o', markersize=0.23, linestyle='None', color='blue')
 ax1.set_ylabel(r'Energia $ \epsilon$')
 ax1.set_xlabel(r'Passes')
 ax1.set_ylim(-2.1, 0.1)
 ax1.grid(True, linestyle='--', alpha=0.6)
 
 # Bottom subplot: Heat Capacity
-ax2.plot(P, Mag/N, marker='s', markersize=2, linestyle='None', color='red')
+ax2.plot(P, Mag/N, marker='s', markersize=0.23, linestyle='None', color='red')
 # Highlight the critical temperature Tc for the 2D Ising model
 ax2.set_xlabel(r'Passes')
 ax2.set_ylabel(r'Magnetització $m$')
