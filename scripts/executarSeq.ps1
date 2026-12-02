@@ -1,6 +1,6 @@
 # PARAMETRES
-$LValues = @(128)
-$Temperatures = @(0.7)
+$LValues = @(64)
+$Temperatures = @(0.5)
 $MCTOT = 20000
 $Seed = 42302353
 $OMPThreads = 4
