@@ -1,8 +1,8 @@
 # PARAMETRES
-$LValues = @(64)
-$Temperatures = @(0.5)
+$LValues = @(32)
+$Temperatures = @(1.0, 1.8, 2.0, 2.269, 3.5, 8.0)
 $MCTOT = 20000
-$Seed = 42302353
+$Seed = 241
 $OMPThreads = 4
 
 $PauseBetweenRunsSeconds = 2  # Perquè el processador no rebenti
