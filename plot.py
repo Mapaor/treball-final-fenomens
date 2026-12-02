@@ -11,8 +11,10 @@ plt.rcParams.update({
     "legend.fontsize": 10,
 })
 
+
 # Carrego les dades amb np.load
-filename = 'resultsSeq/SIM-L64-TEMP1.000_EM.seq'
+temp = float(input("Enter the temperature (e.g., 1.000): "))
+filename = f'resultsSeq/SIM-L64-TEMP{temp:.3f}_EM.seq'
 
 try:
     # Fem servir usecols per agafar certes columnes (index 0 es la primera columna)
@@ -29,21 +31,20 @@ N = 64 * 64  # System size
 
 # Faig els grafics
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7, 8), sharex=True)
+fig.suptitle(rf'$L = 64,\ T = {temp:.3f}$', fontsize=14)
 
 # Top subplot: Susceptibilitat
-ax1.plot(P, E/N, marker='o', markersize=2, linestyle='None', color='blue', label=r'$ \epsilon$')
+ax1.plot(P, E/N, marker='o', markersize=2, linestyle='None', color='blue')
 ax1.set_ylabel(r'Energia $ \epsilon$')
 ax1.set_xlabel(r'Passes')
 ax1.grid(True, linestyle='--', alpha=0.6)
-ax1.legend()
 
 # Bottom subplot: Heat Capacity
-ax2.plot(P, Mag/N, marker='s', markersize=2, linestyle='None', color='red', label=r'$m$')
+ax2.plot(P, Mag/N, marker='s', markersize=2, linestyle='None', color='red')
 # Highlight the critical temperature Tc for the 2D Ising model
 ax2.set_xlabel(r'Passes')
 ax2.set_ylabel(r'Magnetització $m$')
 ax2.grid(True, linestyle='--', alpha=0.6)
-ax2.legend()
 
 # 4. Finalize and save
 plt.tight_layout() # Prevents labels from overlapping
