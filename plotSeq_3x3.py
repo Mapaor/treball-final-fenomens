@@ -1,9 +1,12 @@
-from pathlib import Path
+import argparse
 import re
+from pathlib import Path
 
-from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.artist import Artist
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.offsetbox import AnchoredOffsetbox, HPacker, TextArea
 
 
 RESULTS_DIR = Path(__file__).resolve().parent / "resultsSeq"
@@ -44,7 +47,7 @@ def load_matrices(filename: Path) -> list[np.ndarray]:
     return matrices
 
 
-def plot_file(filename: Path) -> None:
+def plot_file(filename: Path, show_seed: bool = True) -> None:
     match = re.fullmatch(
         r"SIM-L(?P<L>\d+)-TEMP(?P<temp>\d+(?:\.\d+)?)-SEED(?P<seed>-?\d+)_map",
         filename.stem,
@@ -70,9 +73,36 @@ def plot_file(filename: Path) -> None:
         "spin_blue_white_red", [(0.0, "blue"), (0.5, "white"), (1.0, "red")]
     )
 
-    fig, axes = plt.subplots(3, 3, figsize=(12, 9), constrained_layout=True)
-    fig.suptitle(
-        f"L = {match['L']}, T = {match['temp']}, seed = {match['seed']}"
+    fig, axes = plt.subplots(3, 3, figsize=(12, 9))
+    title_children: list[Artist] = [
+        TextArea(
+            f"L = {match['L']}, T = {match['temp']}",
+            textprops={"fontsize": 12},
+        )
+    ]
+    if show_seed:
+        title_children.append(
+            TextArea(
+                f", SEED = {match['seed']}",
+                textprops={"fontsize": 12, "color": "gray"},
+            )
+        )
+    title_parts = HPacker(
+        children=title_children,
+        align="center",
+        pad=0,
+        sep=0,
+    )
+    fig.add_artist(
+        AnchoredOffsetbox(
+            loc="upper center",
+            child=title_parts,
+            pad=0,
+            frameon=False,
+            bbox_to_anchor=(0.5, 0.99),
+            bbox_transform=fig.transFigure,
+            borderpad=0,
+        )
     )
     image = None
 
@@ -92,6 +122,7 @@ def plot_file(filename: Path) -> None:
 
     assert image is not None
     fig.colorbar(image, ax=axes, label="Espin", ticks=[-1, 0, 1], shrink=0.85)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
     output = Path(f"{filename}_3x3.png")
     fig.savefig(output, dpi=100)
     plt.close(fig)
@@ -99,6 +130,10 @@ def plot_file(filename: Path) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hide-seed", action="store_true")
+    args = parser.parse_args()
+
     files = sorted(RESULTS_DIR.glob("SIM-L*-TEMP*-SEED*_map.conf"))
     if not files:
         raise FileNotFoundError(
@@ -106,7 +141,7 @@ def main() -> None:
         )
 
     for filename in files:
-        plot_file(filename)
+        plot_file(filename, show_seed=not args.hide_seed)
 
 
 if __name__ == "__main__":

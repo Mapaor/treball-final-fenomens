@@ -1,6 +1,7 @@
 # Parametres
 $LValues = @(64)
 $Temperatures = @(0.8,1.0,2.0,2.2692,3.0,8.0)
+$showSeed = $false
 
 $ProjectDir = Split-Path -Parent $PSScriptRoot
 $PlotScript = Join-Path $ProjectDir 'plotSeq.py'
@@ -31,7 +32,11 @@ try {
                 $Seed = [int]$Matches[1]
 
                 Write-Host "Graficant resultats per L=$L, T=$Temperature, seed=$Seed"
-                python $PlotScript $L $Temperature $Seed
+                $PlotArgs = @($L, $Temperature, $Seed)
+                if (-not $showSeed) {
+                    $PlotArgs += '--hide-seed'
+                }
+                python $PlotScript @PlotArgs
                 if ($LASTEXITCODE -ne 0) {
                     throw "plotSeq.py ha fallat (exit code $LASTEXITCODE) per L=$L, T=$Temperature, seed=$Seed."
                 }
