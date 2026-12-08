@@ -12,7 +12,7 @@ from matplotlib.offsetbox import AnchoredOffsetbox, HPacker, TextArea
 RESULTS_DIR = Path(__file__).resolve().parent / "resultsSeq"
 
 # Índexs de matriu (base zero): tria (0, 8) o (0, 21).
-MATRIX_INDEX_RANGE = (0, 21)
+MATRIX_INDEX_RANGE = (0, 8)
 
 
 def load_matrices(filename: Path) -> list[np.ndarray]:
@@ -73,18 +73,19 @@ def plot_file(filename: Path, show_seed: bool = True) -> None:
         "spin_blue_white_red", [(0.0, "blue"), (0.5, "white"), (1.0, "red")]
     )
 
-    fig, axes = plt.subplots(3, 3, figsize=(12, 9))
+    fig, axes = plt.subplots(3, 3, figsize=(12, 9), constrained_layout=True)
+    fig.suptitle(" ", fontsize=16)
     title_children: list[Artist] = [
         TextArea(
             f"L = {match['L']}, T = {match['temp']}",
-            textprops={"fontsize": 12},
+            textprops={"fontsize": 14},
         )
     ]
     if show_seed:
         title_children.append(
             TextArea(
                 f", SEED = {match['seed']}",
-                textprops={"fontsize": 12, "color": "gray"},
+                textprops={"fontsize": 14, "color": "gray"},
             )
         )
     title_parts = HPacker(
@@ -122,22 +123,22 @@ def plot_file(filename: Path, show_seed: bool = True) -> None:
 
     assert image is not None
     fig.colorbar(image, ax=axes, label="Espin", ticks=[-1, 0, 1], shrink=0.85)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
     output = Path(f"{filename}_3x3.png")
     fig.savefig(output, dpi=100)
     plt.close(fig)
-    print(f"Creat: {output}")
+    print(f"Create: {output}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--hide-seed", action="store_true")
+    parser.add_argument("--seed", type=int, required=True)
     args = parser.parse_args()
 
-    files = sorted(RESULTS_DIR.glob("SIM-L*-TEMP*-SEED*_map.conf"))
+    files = sorted(RESULTS_DIR.glob(f"SIM-L*-TEMP*-SEED{args.seed}_map.conf"))
     if not files:
         raise FileNotFoundError(
-            f"No seed-tagged *_map.conf files found in {RESULTS_DIR}"
+            f"No *_map.conf files found for seed {args.seed} in {RESULTS_DIR}"
         )
 
     for filename in files:
