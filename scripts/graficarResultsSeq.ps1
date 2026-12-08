@@ -1,6 +1,6 @@
 # Parametres
-$LValues = @(32)
-$Temperatures = @(6.0)
+$LValues = @(64)
+$Temperatures = @(0.8,1.0,2.0,2.2692,3.0,8.0)
 
 $ProjectDir = Split-Path -Parent $PSScriptRoot
 $PlotScript = Join-Path $ProjectDir 'plotSeq.py'
@@ -18,15 +18,23 @@ try {
     foreach ($L in $LValues) {
         foreach ($Temperature in $Temperatures) {
             $TemperatureString = $Temperature.ToString('F3', [Globalization.CultureInfo]::InvariantCulture)
-            $ResultFile = Join-Path $ProjectDir "resultsSeq/SIM-L$L-TEMP${TemperatureString}_EM.seq"
-            if (-not (Test-Path $ResultFile -PathType Leaf)) {
-                throw "No s'ha trobar cap fitxer de resultats per L=$L, T=$Temperature."
+            $ResultFiles = Get-ChildItem -LiteralPath (Join-Path $ProjectDir 'resultsSeq') `
+                -Filter "SIM-L$L-TEMP${TemperatureString}-SEED*_EM.seq" -File
+            if (-not $ResultFiles) {
+                throw "No s'ha trobat cap fitxer de resultats per L=$L, T=$Temperature."
             }
 
-            Write-Host "Graficant resultats per L=$L, T=$Temperature"
-            python $PlotScript $L $Temperature
-            if ($LASTEXITCODE -ne 0) {
-                throw "plotSeq.py ha fallat (exit code $LASTEXITCODE) per L=$L, T=$Temperature."
+            foreach ($ResultFile in $ResultFiles) {
+                if ($ResultFile.BaseName -notmatch '-SEED(-?\d+)_EM$') {
+                    throw "No s'ha pogut llegir la seed del fitxer $($ResultFile.Name)."
+                }
+                $Seed = [int]$Matches[1]
+
+                Write-Host "Graficant resultats per L=$L, T=$Temperature, seed=$Seed"
+                python $PlotScript $L $Temperature $Seed
+                if ($LASTEXITCODE -ne 0) {
+                    throw "plotSeq.py ha fallat (exit code $LASTEXITCODE) per L=$L, T=$Temperature, seed=$Seed."
+                }
             }
         }
     }
