@@ -1,12 +1,12 @@
 # Parametres
-$LValues = @(256)
-$Temperatures = @(0.8)
+$LValues = @(16)
+$Temperatures = @(0.8, 2.0, 2.2692, 3.0, 8.0)
 $Seed = 54321
 $showSeed = $false
 $graficarNormals = $false
-$graficarAmpliat = $false
+$graficarAmpliat = $true
 $ultimesPasses = 500
-$graficarRang = $true
+$graficarRang = $false
 $passesIn = 0
 $passesOut = 3500
 
