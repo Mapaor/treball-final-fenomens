@@ -2,7 +2,7 @@ $ProjectDir = Split-Path -Parent $PSScriptRoot
 $PlotScript = Join-Path $ProjectDir 'plotSeq_3x3.py'
 $ResultsDir = Join-Path $ProjectDir 'resultsSeq'
 $showSeed = $true
-$Seed = 68913
+$Seed = 728
 
 if (-not (Test-Path $PlotScript -PathType Leaf)) {
     throw "No s'ha trobat el script Python: $PlotScript"

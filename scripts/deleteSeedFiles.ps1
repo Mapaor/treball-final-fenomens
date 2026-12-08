@@ -1,7 +1,7 @@
 [CmdletBinding(SupportsShouldProcess = $true)]
 param()
 
-$Seed = 82196
+$Seed = 728
 
 $ProjectDir = Split-Path -Parent $PSScriptRoot
 $TargetDirectories = @(

@@ -2,7 +2,7 @@
 $LValues = @(64)
 $Temperatures = @(0.8)
 $MCTOT = 20000
-$Seed = 82196
+$Seed = 728
 $OMPThreads = 4
 
 $PauseBetweenRunsSeconds = 1  # Perquè el processador no rebenti

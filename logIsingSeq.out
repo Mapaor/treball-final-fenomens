@@ -5506,3 +5506,255 @@
  
  =========================
  
+ 
+ =========================
+ Tue Dec  8 19:19:52 2026
+ C:\Users\PC\Documents\PractiquesFenomens\treball-final-fenomens\
+ 
+ L =           64 TEMP =   0.80000000000000004      MCTOT=        20000 SEED =            7
+ =========================
+ 
+ MC=           0  ENERGIA =   44.000000000000000      MAGNE =         -44
+ MC=        1000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        2000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        3000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        4000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        5000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        6000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        7000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        8000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        9000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       10000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=       11000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=       12000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       13000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       14000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       15000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       16000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       17000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       18000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       19000  ENERGIA =  -8176.0000000000000      MAGNE =       -4092
+ MC=       20000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ 
+ Tue Dec  8 19:19:58 2026                                        
+ 
+ CPUTIME =    3.32812500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Tue Dec  8 19:19:59 2026
+ C:\Users\PC\Documents\PractiquesFenomens\treball-final-fenomens\
+ 
+ L =           64 TEMP =    1.0000000000000000      MCTOT=        20000 SEED =            7
+ =========================
+ 
+ MC=           0  ENERGIA =   44.000000000000000      MAGNE =         -44
+ MC=        1000  ENERGIA =  -7872.0000000000000      MAGNE =         324
+ MC=        2000  ENERGIA =  -7864.0000000000000      MAGNE =         238
+ MC=        3000  ENERGIA =  -7868.0000000000000      MAGNE =         -62
+ MC=        4000  ENERGIA =  -7840.0000000000000      MAGNE =        -496
+ MC=        5000  ENERGIA =  -7836.0000000000000      MAGNE =        -156
+ MC=        6000  ENERGIA =  -7864.0000000000000      MAGNE =         286
+ MC=        7000  ENERGIA =  -7872.0000000000000      MAGNE =         878
+ MC=        8000  ENERGIA =  -7868.0000000000000      MAGNE =        1506
+ MC=        9000  ENERGIA =  -7864.0000000000000      MAGNE =        2078
+ MC=       10000  ENERGIA =  -7840.0000000000000      MAGNE =        2382
+ MC=       11000  ENERGIA =  -7836.0000000000000      MAGNE =        2648
+ MC=       12000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       13000  ENERGIA =  -8176.0000000000000      MAGNE =        4092
+ MC=       14000  ENERGIA =  -8184.0000000000000      MAGNE =        4094
+ MC=       15000  ENERGIA =  -8176.0000000000000      MAGNE =        4092
+ MC=       16000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       17000  ENERGIA =  -8184.0000000000000      MAGNE =        4094
+ MC=       18000  ENERGIA =  -8176.0000000000000      MAGNE =        4092
+ MC=       19000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       20000  ENERGIA =  -8184.0000000000000      MAGNE =        4094
+ 
+ Tue Dec  8 19:20:05 2026                                        
+ 
+ CPUTIME =    3.53125000    
+ 
+ =========================
+ 
+ 
+ =========================
+ Tue Dec  8 19:21:58 2026
+ C:\Users\PC\Documents\PractiquesFenomens\treball-final-fenomens\
+ 
+ L =           64 TEMP =   0.80000000000000004      MCTOT=        20000 SEED =          721
+ =========================
+ 
+ MC=           0  ENERGIA =   40.000000000000000      MAGNE =          24
+ MC=        1000  ENERGIA =  -7908.0000000000000      MAGNE =       -1006
+ MC=        2000  ENERGIA =  -7884.0000000000000      MAGNE =        -730
+ MC=        3000  ENERGIA =  -7908.0000000000000      MAGNE =        -966
+ MC=        4000  ENERGIA =  -7900.0000000000000      MAGNE =        -994
+ MC=        5000  ENERGIA =  -7900.0000000000000      MAGNE =        -882
+ MC=        6000  ENERGIA =  -7896.0000000000000      MAGNE =       -1310
+ MC=        7000  ENERGIA =  -7880.0000000000000      MAGNE =        -920
+ MC=        8000  ENERGIA =  -7904.0000000000000      MAGNE =       -1620
+ MC=        9000  ENERGIA =  -7900.0000000000000      MAGNE =       -1648
+ MC=       10000  ENERGIA =  -7896.0000000000000      MAGNE =       -1292
+ MC=       11000  ENERGIA =  -7896.0000000000000      MAGNE =       -1424
+ MC=       12000  ENERGIA =  -7912.0000000000000      MAGNE =       -1468
+ MC=       13000  ENERGIA =  -7892.0000000000000      MAGNE =       -1676
+ MC=       14000  ENERGIA =  -7892.0000000000000      MAGNE =       -1862
+ MC=       15000  ENERGIA =  -7888.0000000000000      MAGNE =       -2056
+ MC=       16000  ENERGIA =  -7884.0000000000000      MAGNE =       -1472
+ MC=       17000  ENERGIA =  -7900.0000000000000      MAGNE =       -1274
+ MC=       18000  ENERGIA =  -7896.0000000000000      MAGNE =       -1730
+ MC=       19000  ENERGIA =  -7892.0000000000000      MAGNE =       -2338
+ MC=       20000  ENERGIA =  -7900.0000000000000      MAGNE =       -2548
+ 
+ Tue Dec  8 19:22:03 2026                                        
+ 
+ CPUTIME =    3.62500000    
+ 
+ =========================
+ 
+ 
+ =========================
+ Tue Dec  8 19:22:43 2026
+ C:\Users\PC\Documents\PractiquesFenomens\treball-final-fenomens\
+ 
+ L =           64 TEMP =   0.80000000000000004      MCTOT=        20000 SEED =          723
+ =========================
+ 
+ MC=           0  ENERGIA =  -64.000000000000000      MAGNE =         110
+ MC=        1000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=        2000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=        3000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=        4000  ENERGIA =  -8184.0000000000000      MAGNE =        4094
+ MC=        5000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=        6000  ENERGIA =  -8184.0000000000000      MAGNE =        4094
+ MC=        7000  ENERGIA =  -8176.0000000000000      MAGNE =        4092
+ MC=        8000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=        9000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       10000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       11000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       12000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       13000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       14000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       15000  ENERGIA =  -8184.0000000000000      MAGNE =        4094
+ MC=       16000  ENERGIA =  -8184.0000000000000      MAGNE =        4094
+ MC=       17000  ENERGIA =  -8184.0000000000000      MAGNE =        4094
+ MC=       18000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       19000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ MC=       20000  ENERGIA =  -8192.0000000000000      MAGNE =        4096
+ 
+ Tue Dec  8 19:22:48 2026                                        
+ 
+ CPUTIME =    3.51562500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Tue Dec  8 19:23:17 2026
+ C:\Users\PC\Documents\PractiquesFenomens\treball-final-fenomens\
+ 
+ L =           64 TEMP =   0.80000000000000004      MCTOT=        20000 SEED =          724
+ =========================
+ 
+ MC=           0  ENERGIA =  -32.000000000000000      MAGNE =         -94
+ MC=        1000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        2000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        3000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        4000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        5000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        6000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        7000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        8000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        9000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       10000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       11000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       12000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       13000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       14000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       15000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       16000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       17000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       18000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       19000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       20000  ENERGIA =  -8176.0000000000000      MAGNE =       -4092
+ 
+ Tue Dec  8 19:23:22 2026                                        
+ 
+ CPUTIME =    3.64062500    
+ 
+ =========================
+ 
+ 
+ =========================
+ Tue Dec  8 19:23:45 2026
+ C:\Users\PC\Documents\PractiquesFenomens\treball-final-fenomens\
+ 
+ L =           64 TEMP =   0.80000000000000004      MCTOT=        20000 SEED =          726
+ =========================
+ 
+ MC=           0  ENERGIA =   92.000000000000000      MAGNE =          24
+ MC=        1000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        2000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        3000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        4000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        5000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        6000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ MC=        7000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        8000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=        9000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       10000  ENERGIA =  -8176.0000000000000      MAGNE =       -4092
+ MC=       11000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       12000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       13000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       14000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       15000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       16000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       17000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       18000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       19000  ENERGIA =  -8192.0000000000000      MAGNE =       -4096
+ MC=       20000  ENERGIA =  -8184.0000000000000      MAGNE =       -4094
+ 
+ Tue Dec  8 19:23:52 2026                                        
+ 
+ CPUTIME =    4.96875000    
+ 
+ =========================
+ 
+ 
+ =========================
+ Tue Dec  8 19:24:13 2026
+ C:\Users\PC\Documents\PractiquesFenomens\treball-final-fenomens\
+ 
+ L =           64 TEMP =   0.80000000000000004      MCTOT=        20000 SEED =          728
+ =========================
+ 
+ MC=           0  ENERGIA =  -36.000000000000000      MAGNE =         -40
+ MC=        1000  ENERGIA =  -7892.0000000000000      MAGNE =        -482
+ MC=        2000  ENERGIA =  -7912.0000000000000      MAGNE =        -146
+ MC=        3000  ENERGIA =  -7908.0000000000000      MAGNE =        -394
+ MC=        4000  ENERGIA =  -7892.0000000000000      MAGNE =        -620
+ MC=        5000  ENERGIA =  -7896.0000000000000      MAGNE =        -458
+ MC=        6000  ENERGIA =  -7896.0000000000000      MAGNE =        -444
+ MC=        7000  ENERGIA =  -7904.0000000000000      MAGNE =         312
+ MC=        8000  ENERGIA =  -7864.0000000000000      MAGNE =         734
+ MC=        9000  ENERGIA =  -7884.0000000000000      MAGNE =         494
+ MC=       10000  ENERGIA =  -7904.0000000000000      MAGNE =         430
+ MC=       11000  ENERGIA =  -7900.0000000000000      MAGNE =         232
+ MC=       12000  ENERGIA =  -7880.0000000000000      MAGNE =         124
+ MC=       13000  ENERGIA =  -7896.0000000000000      MAGNE =          98
+ MC=       14000  ENERGIA =  -7900.0000000000000      MAGNE =          -4
+ MC=       15000  ENERGIA =  -7896.0000000000000      MAGNE =         126
+ MC=       16000  ENERGIA =  -7900.0000000000000      MAGNE =        -204
+ MC=       17000  ENERGIA =  -7884.0000000000000      MAGNE =        -418
+ MC=       18000  ENERGIA =  -7888.0000000000000      MAGNE =        -500
+ MC=       19000  ENERGIA =  -7876.0000000000000      MAGNE =        -434
+ MC=       20000  ENERGIA =  -7892.0000000000000      MAGNE =        -536
+ 
+ Tue Dec  8 19:24:20 2026                                        
+ 
+ CPUTIME =    5.40625000    
+ 
+ =========================
+ 
