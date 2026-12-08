@@ -1,8 +1,9 @@
 from pathlib import Path
+import re
 
+from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import LinearSegmentedColormap
 
 
 RESULTS_DIR = Path(__file__).resolve().parent / "resultsSeq"
@@ -26,11 +27,11 @@ def load_matrices(filename: Path) -> list[np.ndarray]:
                         f"Invalid numeric data in {filename}, line {line_number}"
                     ) from error
             elif rows:
-                matrix = np.asarray(rows, dtype=float)
-                if matrix.ndim != 2 or not np.all(
-                    [len(row) == matrix.shape[1] for row in rows]
-                ):
+                if any(len(row) != len(rows[0]) for row in rows):
                     raise ValueError(f"Rows have different lengths in {filename}")
+                matrix = np.asarray(rows, dtype=float)
+                if matrix.ndim != 2:
+                    raise ValueError(f"Invalid matrix shape in {filename}")
                 matrices.append(matrix)
                 rows = []
 
@@ -44,6 +45,13 @@ def load_matrices(filename: Path) -> list[np.ndarray]:
 
 
 def plot_file(filename: Path) -> None:
+    match = re.fullmatch(
+        r"SIM-L(?P<L>\d+)-TEMP(?P<temp>\d+(?:\.\d+)?)-SEED(?P<seed>-?\d+)_map",
+        filename.stem,
+    )
+    if match is None:
+        raise ValueError(f"Cannot read L, temperature, and seed from {filename.name}")
+
     matrices = load_matrices(filename)
     first_index, last_index = MATRIX_INDEX_RANGE
     if first_index < 0 or last_index < first_index:
@@ -63,6 +71,9 @@ def plot_file(filename: Path) -> None:
     )
 
     fig, axes = plt.subplots(3, 3, figsize=(12, 9), constrained_layout=True)
+    fig.suptitle(
+        f"L = {match['L']}, T = {match['temp']}, seed = {match['seed']}"
+    )
     image = None
 
     for ax, matrix_index in zip(axes.flat, indices):
@@ -79,6 +90,7 @@ def plot_file(filename: Path) -> None:
         ax.set_xlabel("x")
         ax.set_ylabel("y")
 
+    assert image is not None
     fig.colorbar(image, ax=axes, label="Espin", ticks=[-1, 0, 1], shrink=0.85)
     output = Path(f"{filename}_3x3.png")
     fig.savefig(output, dpi=100)
@@ -87,9 +99,11 @@ def plot_file(filename: Path) -> None:
 
 
 def main() -> None:
-    files = sorted(RESULTS_DIR.glob("*_map.conf"))
+    files = sorted(RESULTS_DIR.glob("SIM-L*-TEMP*-SEED*_map.conf"))
     if not files:
-        raise FileNotFoundError(f"No *_map.conf files found in {RESULTS_DIR}")
+        raise FileNotFoundError(
+            f"No seed-tagged *_map.conf files found in {RESULTS_DIR}"
+        )
 
     for filename in files:
         plot_file(filename)
