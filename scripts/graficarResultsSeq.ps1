@@ -2,7 +2,7 @@
 $LValues = @(64)
 $Temperatures = @(0.8,2.0)
 $showSeed = $true
-$Seed = 38920 # Filtre
+$Seed = 68913
 
 $ProjectDir = Split-Path -Parent $PSScriptRoot
 $PlotScript = Join-Path $ProjectDir 'plotSeq.py'
