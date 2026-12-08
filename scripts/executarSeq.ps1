@@ -1,11 +1,11 @@
-# PARAMETRES
-$LValues = @(64)
-$Temperatures = @(0.8)
+# Parametres
+$LValues = @(256)
+$Temperatures = @(2.2692, 3.0, 8.0)
 $MCTOT = 20000
-$Seed = 728
+$Seed = 54321
 $OMPThreads = 4
 
-$PauseBetweenRunsSeconds = 1  # Perquè el processador no rebenti
+$PauseBetweenRunsSeconds = 7  # Perquè el processador no rebenti
 $ProjectDir = Split-Path -Parent $PSScriptRoot
 $Exe = Join-Path $ProjectDir 'IsingSeq.exe'
 

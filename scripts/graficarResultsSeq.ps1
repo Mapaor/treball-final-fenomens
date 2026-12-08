@@ -1,14 +1,34 @@
 # Parametres
-$LValues = @(64)
-$Temperatures = @(0.8,2.0)
-$showSeed = $true
-$Seed = 68913
+$LValues = @(256)
+$Temperatures = @(0.8)
+$Seed = 54321
+$showSeed = $false
+$graficarNormals = $false
+$graficarAmpliat = $false
+$ultimesPasses = 500
+$graficarRang = $true
+$passesIn = 0
+$passesOut = 3500
 
 $ProjectDir = Split-Path -Parent $PSScriptRoot
 $PlotScript = Join-Path $ProjectDir 'plotSeq.py'
+$PlotAmpliatScript = Join-Path $ProjectDir 'plotSeqAmpliat.py'
+$PlotInicialScript = Join-Path $ProjectDir 'plotSeqInicial.py'
 
-if (-not (Test-Path $PlotScript -PathType Leaf)) {
+if ($passesOut -le $passesIn) {
+    throw "passesOut ($passesOut) ha de ser superior a passesIn ($passesIn)."
+}
+
+if ($graficarRang -and -not (Test-Path $PlotInicialScript -PathType Leaf)) {
+    throw "No s'ha trobat el script Python: $PlotInicialScript"
+}
+
+if ($graficarNormals -and -not (Test-Path $PlotScript -PathType Leaf)) {
     throw "No s'ha trobat el script Python: $PlotScript"
+}
+
+if ($graficarAmpliat -and -not (Test-Path $PlotAmpliatScript -PathType Leaf)) {
+    throw "No s'ha trobat el script Python: $PlotAmpliatScript"
 }
 
 if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
@@ -32,14 +52,40 @@ try {
                 }
                 $FileSeed = [int]$Matches[1]
 
-                Write-Host "Graficant resultats per L=$L, T=$Temperature, seed=$FileSeed"
-                $PlotArgs = @($L, $Temperature, $FileSeed)
-                if (-not $showSeed) {
-                    $PlotArgs += '--hide-seed'
+                if ($graficarNormals) {
+                    Write-Host "Graficant resultats per L=$L, T=$Temperature, seed=$FileSeed"
+                    $PlotArgs = @($L, $Temperature, $FileSeed)
+                    if (-not $showSeed) {
+                        $PlotArgs += '--hide-seed'
+                    }
+                    python $PlotScript @PlotArgs
+                    if ($LASTEXITCODE -ne 0) {
+                        throw "plotSeq.py ha fallat (exit code $LASTEXITCODE) per L=$L, T=$Temperature, seed=$FileSeed."
+                    }
                 }
-                python $PlotScript @PlotArgs
-                if ($LASTEXITCODE -ne 0) {
-                    throw "plotSeq.py ha fallat (exit code $LASTEXITCODE) per L=$L, T=$Temperature, seed=$Seed."
+
+                if ($graficarAmpliat) {
+                    Write-Host "Graficant les ultimes $ultimesPasses passes per L=$L, T=$Temperature, seed=$FileSeed"
+                    $PlotAmpliatArgs = @($L, $Temperature, $FileSeed, '--last-passes', $ultimesPasses)
+                    if (-not $showSeed) {
+                        $PlotAmpliatArgs += '--hide-seed'
+                    }
+                    python $PlotAmpliatScript @PlotAmpliatArgs
+                    if ($LASTEXITCODE -ne 0) {
+                        throw "plotSeqAmpliat.py ha fallat (exit code $LASTEXITCODE) per L=$L, T=$Temperature, seed=$FileSeed."
+                    }
+                }
+
+                if ($graficarRang) {
+                    Write-Host "Graficant passes entre $passesIn i $passesOut per L=$L, T=$Temperature, seed=$FileSeed"
+                    $PlotInicialArgs = @($L, $Temperature, $FileSeed, '--passes-in', $passesIn, '--passes-out', $passesOut)
+                    if (-not $showSeed) {
+                        $PlotInicialArgs += '--hide-seed'
+                    }
+                    python $PlotInicialScript @PlotInicialArgs
+                    if ($LASTEXITCODE -ne 0) {
+                        throw "plotSeqInicial.py ha fallat (exit code $LASTEXITCODE) per L=$L, T=$Temperature, seed=$FileSeed."
+                    }
                 }
             }
         }

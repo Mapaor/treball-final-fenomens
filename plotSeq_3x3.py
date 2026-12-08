@@ -133,15 +133,29 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--hide-seed", action="store_true")
     parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--lengths", type=int, nargs="+", required=True)
+    parser.add_argument("--temperatures", type=float, nargs="+", required=True)
     args = parser.parse_args()
 
     files = sorted(RESULTS_DIR.glob(f"SIM-L*-TEMP*-SEED{args.seed}_map.conf"))
-    if not files:
+    selected_files = []
+    for filename in files:
+        match = re.fullmatch(
+            r"SIM-L(?P<L>\d+)-TEMP(?P<temp>\d+(?:\.\d+)?)-SEED(?P<seed>-?\d+)_map",
+            filename.stem,
+        )
+        if match is None:
+            continue
+        if int(match.group("L")) in args.lengths and float(match.group("temp")) in args.temperatures:
+            selected_files.append(filename)
+
+    if not selected_files:
         raise FileNotFoundError(
-            f"No *_map.conf files found for seed {args.seed} in {RESULTS_DIR}"
+            f"No *_map.conf files found for seed {args.seed}, lengths {args.lengths}, "
+            f"and temperatures {args.temperatures} in {RESULTS_DIR}"
         )
 
-    for filename in files:
+    for filename in selected_files:
         plot_file(filename, show_seed=not args.hide_seed)
 
 
