@@ -1,14 +1,14 @@
 # Parametres
-$LValues = @(64)
-$Temperatures = @(3.0)
+$LValues = @(256,64,16)
+$Temperatures = @(2.269)
 $Seed = 54321
 $showSeed = $false
 $graficarNormals = $false
 $graficarAmpliat = $false
-$ultimesPasses = 3000
+$ultimesPasses = 30
 $graficarRang = $true
 $passesIn = 0
-$passesOut = 25
+$passesOut = 750
 
 $ProjectDir = Split-Path -Parent $PSScriptRoot
 $PlotScript = Join-Path $ProjectDir 'plotSeq.py'

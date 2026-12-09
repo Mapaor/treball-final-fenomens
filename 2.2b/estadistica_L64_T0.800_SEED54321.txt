@@ -1,0 +1,13 @@
+Fitxer: SIM-L64-TEMP0.800-SEED54321_EM.seq
+T=0.8, L=64, SEED=54321, MCINI=1500, MCD=3
+Nombre de mesures: 6167
+Passes seleccionades: 1500 - 19998
+
+Energia total E
+  Mitjana <A> = -8190.51662072
+  Variància sigma_A^2 = 11.7344002555
+
+Magnetització total M
+  Mitjana <A> = 4095.62607427
+  Variància sigma_A^2 = 0.754617684123
+
