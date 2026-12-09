@@ -1,13 +1,9 @@
-Fitxer: SIM-L64-TEMP2.269-SEED54321_EM.seq
-T=2.269, L=64, SEED=54321, MCINI=300, MCD=500
-Nombre de mesures: 40
+Estadístiques per a L=64, SEED=54321
+Les magnituds són energia i magnetització totals.
+
+L=64, fitxer: SIM-L64-TEMP2.269-SEED54321_EM.seq
+T=2.269, MCINI=300, MCD=500, mesures=40
 Passes seleccionades: 300 - 19800
-
-Energia total E
-  Mitjana <A> = -5694.2
-  Variància sigma_A^2 = 25939.96
-
-Magnetització total M
-  Mitjana <A> = -1008.3
-  Variància sigma_A^2 = 3073997.71
+Energia total E: mitjana=-5694.2, variància=25939.96
+Magnetització total M: mitjana=-1008.3, variància=3073997.71
 

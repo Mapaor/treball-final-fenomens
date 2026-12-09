@@ -1,0 +1,9 @@
+Estadístiques per a L=16, SEED=54321
+Les magnituds són energia i magnetització totals.
+
+L=16, fitxer: SIM-L16-TEMP8.000-SEED54321_EM.seq
+T=8, MCINI=15, MCD=20, mesures=1000
+Passes seleccionades: 15 - 19995
+Energia total E: mitjana=-65.344, variància=577.873664
+Magnetització total M: mitjana=0.678, variància=464.776316
+

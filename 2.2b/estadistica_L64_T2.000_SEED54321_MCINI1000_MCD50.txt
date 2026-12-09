@@ -1,0 +1,9 @@
+Estadístiques per a L=64, SEED=54321
+Les magnituds són energia i magnetització totals.
+
+L=64, fitxer: SIM-L64-TEMP2.000-SEED54321_EM.seq
+T=2, MCINI=1000, MCD=50, mesures=381
+Passes seleccionades: 1000 - 20000
+Energia total E: mitjana=-7158.09973753, variància=11660.4729921
+Magnetització total M: mitjana=-3735.4488189, variància=3446.34186868
+

@@ -1,0 +1,9 @@
+Estadístiques per a L=256, SEED=54321
+Les magnituds són energia i magnetització totals.
+
+L=256, fitxer: SIM-L256-TEMP2.269-SEED54321_EM.seq
+T=2.269, MCINI=300, MCD=500, mesures=40
+Passes seleccionades: 300 - 19800
+Energia total E: mitjana=-91686.9, variància=635715.99
+Magnetització total M: mitjana=16835.95, variància=96478445.6975
+

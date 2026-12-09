@@ -66,17 +66,18 @@ def main() -> None:
     for axis, values, label in zip(
         axes,
         (energy_acf, magnetization_acf),
-        ("Energia total E", "Magnetització total M"),
+        ("Energia", "Magnetització"),
     ):
         axis.plot(lags, values, marker=".", markersize=4, linewidth=1)
         axis.axhline(1 / np.e, color="tab:red", linestyle="--", linewidth=1, label=r"$1/e$")
         axis.axhline(0, color="black", linewidth=0.7)
-        axis.set_ylabel("ACF")
-        axis.set_title(label)
+        axis.set_ylabel(f"ACF {label}")
+        axis.set_ylim(-0.6, 1.1)
+        axis.set_yticks([-0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0])
         axis.grid(True, linestyle="--", alpha=0.5)
         axis.legend()
 
-    axes[-1].set_xlabel("Retard (passes MC)")
+    axes[-1].set_xlabel(r"Retard $k$ (passes MC)")
     fig.suptitle(f"Autocorrelació — L={L}, T={T:.3f}, SEED={SEED}")
     fig.tight_layout()
 
