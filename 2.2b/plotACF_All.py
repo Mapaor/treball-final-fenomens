@@ -37,10 +37,10 @@ FILTRE_T: list[float] | None = [2.0, 2.269, 3.0, 8.0]
 
 # False: un PNG i un TXT per cada combinació (L, T) + 3 globals (un per cada L).
 # True: un únic PNG i un únic TXT amb totes les configuracions.
-SINGLE_FILE = False
+SINGLE_FILE = None
 
 # Si s'activa un override, el valor global substitueix el de tota la taula.
-OVERRIDE_MCINI_MCD = True
+OVERRIDE_MCINI_MCD = False
 GLOBAL_MCINI = 1000
 GLOBAL_MCD = 50
 
@@ -149,7 +149,7 @@ def dibuixa_configuracio(axes, row_offset: int, column: int, L: int,
         axis.grid(True, linestyle="--", alpha=0.5)
         axis.set_ylabel(f"ACF {name}")
         axis.set_ylim(-0.6, 1.1)
-        axis.set_yticks([-0.5, 0.0, 0.5, 1.0])
+        axis.set_yticks([-0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0])
         axis.set_xlabel(r"Retard $k$ (passes MC)")
 
     axes[row_offset, column].set_title(

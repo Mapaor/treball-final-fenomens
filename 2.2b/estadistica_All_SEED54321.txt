@@ -1,12 +1,6 @@
 Estadístiques per a SEED=54321
 Les magnituds són energia i magnetització totals.
 
-L=16, fitxer: SIM-L16-TEMP0.800-SEED54321_EM.seq
-T=0.8, MCINI=60, MCD=5, mesures=3989
-Passes seleccionades: 60 - 20000
-Energia total E: mitjana=-511.914765605, variància=0.686643345661
-Magnetització total M: mitjana=-255.978440712, variància=0.0446592883501
-
 L=16, fitxer: SIM-L16-TEMP2.000-SEED54321_EM.seq
 T=2, MCINI=40, MCD=50, mesures=400
 Passes seleccionades: 40 - 19990
@@ -31,12 +25,6 @@ Passes seleccionades: 15 - 19995
 Energia total E: mitjana=-65.344, variància=577.873664
 Magnetització total M: mitjana=0.678, variància=464.776316
 
-L=64, fitxer: SIM-L64-TEMP0.800-SEED54321_EM.seq
-T=0.8, MCINI=400, MCD=3, mesures=6534
-Passes seleccionades: 400 - 19999
-Energia total E: mitjana=-8190.46525865, variància=12.4618325242
-Magnetització total M: mitjana=4095.6134068, variància=0.798816278656
-
 L=64, fitxer: SIM-L64-TEMP2.000-SEED54321_EM.seq
 T=2, MCINI=1200, MCD=20, mesures=941
 Passes seleccionades: 1200 - 20000
@@ -60,12 +48,6 @@ T=8, MCINI=6, MCD=10, mesures=2000
 Passes seleccionades: 6 - 19996
 Energia total E: mitjana=-1054.46, variància=8484.7644
 Magnetització total M: mitjana=1.296, variància=7500.992384
-
-L=256, fitxer: SIM-L256-TEMP0.800-SEED54321_EM.seq
-T=0.8, MCINI=2800, MCD=2, mesures=8601
-Passes seleccionades: 2800 - 20000
-Energia total E: mitjana=-131047.521451, variància=195.746342552
-Magnetització total M: mitjana=-65529.8388559, variància=12.5330373611
 
 L=256, fitxer: SIM-L256-TEMP2.000-SEED54321_EM.seq
 T=2, MCINI=7500, MCD=6, mesures=2084

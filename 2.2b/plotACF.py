@@ -3,12 +3,14 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Paràmetres de la simulació (edita'ls per al cas que vulguis analitzar).
-T = 0.8
-L = 16
+# Paràmetres de la simulació
+T = 2.0
+L = 256
 SEED = 54321
-MCINI = 60
-MCD = 5
+MCINI = 7500
+MCD = 6
+# Opcions: "ambdues", "energia" o "magnetitzacio".
+MAGNITUD = "energia"
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 RESULTS_DIR = PROJECT_DIR / "resultsSeq"
@@ -46,8 +48,25 @@ def main() -> None:
         raise SystemExit("Calen almenys dues mesures després del filtre per calcular l'ACF.")
 
     passes, energy, magnetization = data.T
-    energy_acf = acf(energy)
-    magnetization_acf = acf(magnetization)
+    observables = {
+        "energia": ("Energia", energy),
+        "magnetitzacio": ("Magnetització", magnetization),
+    }
+    if MAGNITUD == "ambdues":
+        observables_to_plot = list(observables.values())
+    elif MAGNITUD in observables:
+        observables_to_plot = [observables[MAGNITUD]]
+    else:
+        raise ValueError(
+            'MAGNITUD ha de ser "ambdues", "energia" o "magnetitzacio".'
+        )
+
+    acf_curves = []
+    for label, values in observables_to_plot:
+        try:
+            acf_curves.append((label, acf(values)))
+        except ValueError as error:
+            raise SystemExit(f"No es pot calcular l'ACF per {label}: {error}") from error
     lags = np.arange(len(data)) * MCD
 
     statistics_output = OUTPUT_DIR / f"estadistica_L{L}_T{T:.3f}_SEED{SEED}.txt"
@@ -62,12 +81,14 @@ def main() -> None:
             file.write(f"  Variància sigma_A^2 = {np.var(values):.12g}\n\n")
     print(f"Estadística desada a: {statistics_output}")
 
-    fig, axes = plt.subplots(2, 1, figsize=(8, 7), sharex=True)
-    for axis, values, label in zip(
-        axes,
-        (energy_acf, magnetization_acf),
-        ("Energia", "Magnetització"),
-    ):
+    fig, axes = plt.subplots(
+        len(acf_curves), 1,
+        figsize=(8, 4 * len(acf_curves)),
+        sharex=True,
+        squeeze=False,
+    )
+    axes = axes[:, 0]
+    for axis, (label, values) in zip(axes, acf_curves):
         axis.plot(lags, values, marker=".", markersize=4, linewidth=1)
         axis.axhline(1 / np.e, color="tab:red", linestyle="--", linewidth=1, label=r"$1/e$")
         axis.axhline(0, color="black", linewidth=0.7)
@@ -78,10 +99,16 @@ def main() -> None:
         axis.legend()
 
     axes[-1].set_xlabel(r"Retard $k$ (passes MC)")
-    fig.suptitle(f"Autocorrelació — L={L}, T={T:.3f}, SEED={SEED}")
-    fig.tight_layout()
+    fig.suptitle(
+        f"Autocorrelació — L={L}, T={T:.3f}, SEED={SEED}\n"
+        f"MCINI={MCINI}, MCD={MCD}"
+    )
+    fig.tight_layout(rect=(0, 0, 1, 0.91))
 
-    output = OUTPUT_DIR / f"acf_L{L}_T{T:.3f}_SEED{SEED}.png"
+    selection_suffix = "" if MAGNITUD == "ambdues" else f"_{MAGNITUD}"
+    output = OUTPUT_DIR / (
+        f"acf_L{L}_T{T:.3f}_SEED{SEED}{selection_suffix}.png"
+    )
     fig.savefig(output, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"Gràfic desat a: {output}")
