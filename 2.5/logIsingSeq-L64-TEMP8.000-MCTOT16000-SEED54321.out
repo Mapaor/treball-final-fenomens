@@ -1,0 +1,32 @@
+ 
+ =========================
+ Wed Dec  9 21:35:00 2026
+ C:\Users\PC\Documents\PractiquesFenomens\treball-final-fenomens\
+ 
+ L =           64 TEMP =    8.0000000000000000      MCTOT=        16000 SEED =        54321
+ =========================
+ 
+ MC=           0  ENERGIA =   68.000000000000000      MAGNE =          20
+ MC=        1000  ENERGIA =  -796.00000000000000      MAGNE =          -6
+ MC=        2000  ENERGIA =  -888.00000000000000      MAGNE =           0
+ MC=        3000  ENERGIA =  -932.00000000000000      MAGNE =         -46
+ MC=        4000  ENERGIA =  -1180.0000000000000      MAGNE =         -16
+ MC=        5000  ENERGIA =  -1076.0000000000000      MAGNE =         -12
+ MC=        6000  ENERGIA =  -816.00000000000000      MAGNE =         122
+ MC=        7000  ENERGIA =  -880.00000000000000      MAGNE =          60
+ MC=        8000  ENERGIA =  -1044.0000000000000      MAGNE =         -46
+ MC=        9000  ENERGIA =  -1092.0000000000000      MAGNE =          -2
+ MC=       10000  ENERGIA =  -1080.0000000000000      MAGNE =        -134
+ MC=       11000  ENERGIA =  -1012.0000000000000      MAGNE =          46
+ MC=       12000  ENERGIA =  -1060.0000000000000      MAGNE =         -10
+ MC=       13000  ENERGIA =  -1180.0000000000000      MAGNE =         -52
+ MC=       14000  ENERGIA =  -924.00000000000000      MAGNE =         -42
+ MC=       15000  ENERGIA =  -1152.0000000000000      MAGNE =        -104
+ MC=       16000  ENERGIA =  -1076.0000000000000      MAGNE =         118
+ 
+ Wed Dec  9 21:35:06 2026                                        
+ 
+ CPUTIME =    4.15625000    
+ 
+ =========================
+ 
