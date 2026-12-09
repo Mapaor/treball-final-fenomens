@@ -8,7 +8,7 @@ $graficarAmpliat = $false
 $ultimesPasses = 3000
 $graficarRang = $true
 $passesIn = 0
-$passesOut = 100
+$passesOut = 25
 
 $ProjectDir = Split-Path -Parent $PSScriptRoot
 $PlotScript = Join-Path $ProjectDir 'plotSeq.py'
