@@ -1,6 +1,6 @@
 &inParams
 ! Mida del sistema
- L = 64
+ L = 128
 ! Temperatura Inicial
  TMin = 2.20
 ! Temperatura Final (el bucle arriba fins a Tmax - DT), la critica cau a 2.2692
