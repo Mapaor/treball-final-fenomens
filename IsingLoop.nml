@@ -2,17 +2,17 @@
 ! Mida del sistema
  L = 128
 ! Temperatura Inicial
- TMin = 2.20
+ TMin = 2.18
 ! Temperatura Final (el bucle arriba fins a Tmax - DT), la critica cau a 2.2692
- Tmax = 2.34
+ Tmax = 2.40
 ! pas de Temperatura
- DT = 0.01
+ DT = 0.002
 ! Nombre de configuracions inicials diferents (per fer les mitjanes)
  NCONF = 6
 ! Nombre de passes MC de termalitzacio
- MCINI = 1000
+ MCINI = 1500
 ! Nombre de passes MC descorrelacio
- MCD = 100
+ MCD = 200
 ! Nombre de passes MC totals de la simulacio'o (minim MCINI)
  MCTOT = 20000
 /

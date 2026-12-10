@@ -64,16 +64,18 @@ program IsingLoop
 !     Variables per fer els promitjos d' interes
 !  
 ! --- Estadístiques Welford globals per temperatura
-      INTEGER (kind=8) ::  COUNT_AM, COUNT_E
-      Double Precision ::  MEAN_E,  M2_E,  M2_AM,  MEAN_AM
+      INTEGER (kind=8) ::  COUNT_AM, COUNT_E, NCHAIN_M
+      Double Precision ::  MEAN_E, M2_E, M2_AM, MEAN_AM
+      Double Precision ::  SUM_MEAN_M, SUM_VAR_M, MEAN_M
 
 ! --- (si emprem OpenMP) estadístiques locals per fil (es faran private)
-      INTEGER (kind=8) ::  TCOUNT
+      INTEGER (kind=8) ::  TCOUNT, CCOUNT
       Double Precision ::  TMEAN_E, TM2_E, TM2_AM, TMEAN_AM
+      Double Precision ::  CMEAN_M, CM2_M
 
 ! --- auxiliar per a updates
       Double Precision :: DELTA
-      Double Precision :: VARE, VARM
+      Double Precision ::  VARE, VARM, VARMSIGNED
 
 !
 !     Funcions externes
@@ -172,10 +174,14 @@ program IsingLoop
 
             COUNT_AM    = 0_8
             COUNT_E    = 0_8
+            NCHAIN_M = 0_8
+            SUM_MEAN_M = 0.0D0
+            SUM_VAR_M = 0.0D0
             MEAN_E  = 0.0D0
             M2_E    = 0.0D0
             M2_AM    = 0.0D0
             MEAN_AM = 0.0D0
+            MEAN_M = 0.0D0
 
 
 
@@ -185,9 +191,11 @@ program IsingLoop
             ! --- Bucle de configuracions (paral·lel si -fopenmp; serial si no)
             !$omp parallel default(none) &
             !$omp& shared(L,PBC,TEMP,t4,t8,N,MCINI,MCD,MCTOT,NCONF,ITEMP, &
-            !$omp&        MEAN_E,M2_E,COUNT_E,COUNT_AM,M2_AM, MEAN_AM) &
+            !$omp&        MEAN_E,M2_E,COUNT_E,COUNT_AM,M2_AM,MEAN_AM, &
+            !$omp&        NCHAIN_M,SUM_MEAN_M,SUM_VAR_M) &
             !$omp& private(ICONF,I,J,IPAS,IMC,S,ENE,MAG,SUMA,DE,accept, &
-            !$omp&         IJ,Sold,TCOUNT,TMEAN_E,TM2_E,TM2_AM,TMEAN_AM,DELTA)
+            !$omp&         IJ,Sold,TCOUNT,TMEAN_E,TM2_E,TM2_AM,TMEAN_AM, &
+            !$omp&         CCOUNT,CMEAN_M,CM2_M,DELTA)
 
             ! -- Inicialitza estadístiques locals de fil
                   TCOUNT  = 0_8
@@ -198,6 +206,9 @@ program IsingLoop
 
             !$omp do schedule(static)
                   DO ICONF=1,NCONF,1
+                     CCOUNT = 0_8
+                     CMEAN_M = 0.0D0
+                     CM2_M = 0.0D0
 
             !        Llavor independent per simulació/temperatura (determinista)
                      call init_genrand(12345 + 1000*ITEMP + ICONF*2)
@@ -274,12 +285,28 @@ program IsingLoop
                           TMEAN_AM = TMEAN_AM + DELTA / DBLE(TCOUNT)
                           TM2_AM   = TM2_AM   + DELTA * (DABS(DBLE(MAG)) - TMEAN_AM)
 
+                          ! --- Welford per M signada dins d'aquesta cadena ---
+                          CCOUNT = CCOUNT + 1_8
+                          DELTA = DBLE(MAG) - CMEAN_M
+                          CMEAN_M = CMEAN_M + DELTA / DBLE(CCOUNT)
+                          CM2_M = CM2_M + DELTA * (DBLE(MAG) - CMEAN_M)
+
                         END IF
                         
 
                      ENDDO  ! IMC
 
                      deallocate(S)
+
+                     ! Mitjana de les variàncies intra-cadena: evita que
+                     ! els signes inicials +M/-M inflin Var(M) entre cadenes.
+                     if (CCOUNT .GT. 0_8) then
+                       !$omp critical
+                       SUM_MEAN_M = SUM_MEAN_M + CMEAN_M
+                       SUM_VAR_M = SUM_VAR_M + CM2_M / DBLE(CCOUNT)
+                       NCHAIN_M = NCHAIN_M + 1_8
+                       !$omp end critical
+                     end if
 
                   ENDDO    ! ICONF
             !$omp end do
@@ -307,6 +334,14 @@ program IsingLoop
               VARM = 0.0D0
             end if
 
+            if (NCHAIN_M .GT. 0_8) then
+              MEAN_M = SUM_MEAN_M / DBLE(NCHAIN_M)
+              VARMSIGNED = SUM_VAR_M / DBLE(NCHAIN_M)
+            else
+              MEAN_M = 0.0D0
+              VARMSIGNED = 0.0D0
+            end if
+
 
 
       ! --- Força no-negativitat per rodoneig (no hauria d'arribar a passar)
@@ -316,10 +351,12 @@ program IsingLoop
       
       ! --- comprova consistencia contadors
             if (COUNT_E /= COUNT_AM) then
-              write(*,*) "WARNING: COUNT_E != COUNT_AM at TEMP=", TEMP, COUNT_E, COUNT_AM
+              write(*,*) "WARNING: inconsistent measurement counts at TEMP=", &
+     &                   TEMP, COUNT_E, COUNT_AM
             end if
-      ! --- Sortida d'arxiu
-            WRITE(13,*) N, TEMP,   COUNT_AM   , MEAN_E, VARE, MEAN_AM, VARM
+      ! --- Sortida: Var(M) és la mitjana de variàncies de cadenes independents
+            WRITE(13,*) N, TEMP, COUNT_E, MEAN_E, VARE, MEAN_AM, VARM, &
+     &                  MEAN_M, VARMSIGNED, NCHAIN_M
                   
       !
       ENDDO
