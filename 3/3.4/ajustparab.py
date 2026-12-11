@@ -1,20 +1,21 @@
-"""
-Aquest codi genera les figures i dades 
-necesaries per resoldre els apartats del 3.4 fins al 4.3
-"""
 
 """
+Aquest codi genera les figures i dades necessàries
+per resoldre els apartats del 3.4 fins al 4.3.
+
 Anàlisi termodinàmica i escalat crític del model d'Ising 2D.
 
 Genera:
     1. ajuste_c.png
-    2. ajuste_Xi.png
+    2. ajuste_chi.png
     3. Tc_L.png
     4. escalado_nu.png
     5. escalado_gamma.png
     6. escalado_beta.png
     7. colapso_magnetitzacio.png
     8. colapso_susceptibilitat.png
+    9. magnetitzacio_sense_escalat.png
+   10. susceptibilitat_sense_escalat.png
 
 Ajust parabòlic:
     f(T) = a*T² + b*T + d
@@ -26,7 +27,7 @@ Escalat de Tc:
     |Tc(L)-Tc(teòrica)| ~ L^(-1/nu)
 
 Susceptibilitat:
-    Xi_max ~ L^(gamma/nu)
+    chi_max ~ L^(gamma/nu)
 
 Magnetització:
     m(Tc) ~ L^(-beta/nu)
@@ -69,9 +70,9 @@ MAGNITUDES = (
     },
     {
         "key": "susceptibilidad",
-        "filename": "ajuste_Xi",
+        "filename": "ajuste_chi",
         "title": "Susceptibilitat magnètica",
-        "ylabel": r"$\Xi$",
+        "ylabel": r"$\chi$",
     },
 )
 
@@ -133,7 +134,7 @@ def carrega_resultats():
             n_spins * temperatura**2
         )
 
-        # Susceptibilitat segons la definició utilitzada
+        # Susceptibilitat magnètica
         susceptibilidad = var_magnetitzacio / (
             n_spins * temperatura
         )
@@ -374,6 +375,74 @@ def genera_figures(resultats):
 
 
 # ============================================================
+# GRÀFICS SENSE ESCALAT
+# ============================================================
+
+def genera_grafics_sense_escalat(resultats):
+
+    grafics = (
+        {
+            "key": "m",
+            "filename": "magnetitzacio_sense_escalat.png",
+            "title": "Magnetització absoluta en funció de la temperatura",
+            "ylabel": r"$\langle |m| \rangle$",
+        },
+        {
+            "key": "susceptibilidad",
+            "filename": "susceptibilitat_sense_escalat.png",
+            "title": "Susceptibilitat en funció de la temperatura",
+            "ylabel": r"$\chi$",
+        },
+    )
+
+    for magnitud in grafics:
+
+        fig, ax = plt.subplots(figsize=(9, 6))
+
+        for resultat in resultats:
+
+            L = resultat["L"]
+            T = resultat["T"]
+            valors = resultat[magnitud["key"]]
+
+            ordre = np.argsort(T)
+            T = T[ordre]
+            valors = valors[ordre]
+
+            ax.plot(
+                T,
+                valors,
+                marker="o",
+                markersize=3,
+                linewidth=1.2,
+                label=rf"$L={L}$"
+            )
+
+        ax.set_xlabel(r"Temperatura, $T$")
+        ax.set_ylabel(magnitud["ylabel"])
+        ax.set_title(magnitud["title"])
+
+        ax.grid(True, linestyle="--", alpha=0.5)
+        ax.legend(title="Mida del sistema")
+
+        fig.tight_layout()
+
+        output_file = OUTPUT_DIR / magnitud["filename"]
+
+        fig.savefig(
+            output_file,
+            dpi=300,
+            bbox_inches="tight"
+        )
+
+        plt.close(fig)
+
+        print(
+            f"\nGràfic sense escalat desat: {output_file}"
+        )
+
+
+# ============================================================
 # GRÀFIC Tc(L)
 # ============================================================
 
@@ -386,7 +455,7 @@ def genera_grafica_Tc(temperatures_critiques):
         key=lambda x: x["L"]
     )
 
-    dades_Xi = sorted(
+    dades_chi = sorted(
         temperatures_critiques["susceptibilidad"],
         key=lambda x: x["L"]
     )
@@ -394,8 +463,8 @@ def genera_grafica_Tc(temperatures_critiques):
     L_c = [r["L"] for r in dades_c]
     Tc_c = [r["Tc"] for r in dades_c]
 
-    L_Xi = [r["L"] for r in dades_Xi]
-    Tc_Xi = [r["Tc"] for r in dades_Xi]
+    L_chi = [r["L"] for r in dades_chi]
+    Tc_chi = [r["Tc"] for r in dades_chi]
 
     ax.plot(
         L_c,
@@ -407,12 +476,12 @@ def genera_grafica_Tc(temperatures_critiques):
     )
 
     ax.plot(
-        L_Xi,
-        Tc_Xi,
+        L_chi,
+        Tc_chi,
         marker="s",
         markersize=8,
         linewidth=2,
-        label=r"Susceptibilitat magnètica $\Xi$"
+        label=r"Susceptibilitat magnètica $\chi$"
     )
 
     ax.axhline(
@@ -433,7 +502,7 @@ def genera_grafica_Tc(temperatures_critiques):
             fontsize=8
         )
 
-    for L, Tc in zip(L_Xi, Tc_Xi):
+    for L, Tc in zip(L_chi, Tc_chi):
         ax.annotate(
             f"{Tc:.5f}",
             (L, Tc),
@@ -477,7 +546,7 @@ def genera_grafica_nu(temperatures_critiques):
         },
         {
             "key": "susceptibilidad",
-            "label": r"Susceptibilitat magnètica $\Xi$",
+            "label": r"Susceptibilitat magnètica $\chi$",
             "marker": "s",
         },
     )
@@ -581,7 +650,7 @@ def genera_grafica_nu(temperatures_critiques):
 
             nom = (
                 r"$\nu_c$" if key == "capacidad"
-                else r"$\nu_\Xi$"
+                else r"$\nu_\chi$"
             )
 
             text_nu += (
@@ -638,16 +707,16 @@ def genera_grafica_gamma(temperatures_critiques, resultats_nu):
     )
 
     L = np.array([r["L"] for r in dades], dtype=float)
-    Xi_max = np.array([r["maximo"] for r in dades], dtype=float)
+    chi_max = np.array([r["maximo"] for r in dades], dtype=float)
 
     mascara = (
         (~np.isin(L, L_EXCLOSOS))
         & (L > 0)
-        & (Xi_max > 0)
+        & (chi_max > 0)
     )
 
     L = L[mascara]
-    Xi_max = Xi_max[mascara]
+    chi_max = chi_max[mascara]
 
     if len(L) < 3:
         raise ValueError(
@@ -655,7 +724,7 @@ def genera_grafica_gamma(temperatures_critiques, resultats_nu):
         )
 
     x = np.log(L)
-    y = np.log(Xi_max)
+    y = np.log(chi_max)
 
     parametres, cov = np.polyfit(x, y, 1, cov=True)
 
@@ -674,7 +743,7 @@ def genera_grafica_gamma(temperatures_critiques, resultats_nu):
 
     fig, ax = plt.subplots(figsize=(9, 6))
 
-    ax.scatter(L, Xi_max, s=75, label=r"$\Xi_{\max}$")
+    ax.scatter(L, chi_max, s=75, label=r"$\chi_{\max}$")
 
     x_fit = np.linspace(x.min(), x.max(), 200)
     y_fit = a * x_fit + b
@@ -686,7 +755,7 @@ def genera_grafica_gamma(temperatures_critiques, resultats_nu):
         label=rf"Ajust: $\gamma/\nu={a:.5f}\pm{sigma_a:.5f}$"
     )
 
-    for Li, yi in zip(L, Xi_max):
+    for Li, yi in zip(L, chi_max):
         ax.annotate(
             f"L={int(Li)}",
             (Li, yi),
@@ -697,7 +766,7 @@ def genera_grafica_gamma(temperatures_critiques, resultats_nu):
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel(r"Mida del sistema, $L$")
-    ax.set_ylabel(r"Susceptibilitat màxima, $\Xi_{\max}$")
+    ax.set_ylabel(r"Susceptibilitat màxima, $\chi_{\max}$")
     ax.set_title(r"Càlcul de l'exponent crític $\gamma$")
     ax.grid(True, which="both", linestyle="--", alpha=0.5)
     ax.legend()
@@ -778,7 +847,6 @@ def genera_grafica_beta(resultats, resultats_nu):
             "No hi ha prou dades per calcular beta."
         )
 
-    # Ordenar i convertir a arrays
     dades_beta.sort(key=lambda x: x["L"])
 
     L = np.array([r["L"] for r in dades_beta], dtype=float)
@@ -832,7 +900,9 @@ def genera_grafica_beta(resultats, resultats_nu):
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel(r"Mida del sistema, $L$")
-    ax.set_ylabel(r"Magnetització absoluta a $T_c$, $\langle |m| \rangle$")
+    ax.set_ylabel(
+        r"Magnetització absoluta a $T_c$, $\langle |m| \rangle$"
+    )
     ax.set_title(r"Càlcul de l'exponent crític $\beta$")
     ax.grid(True, which="both", linestyle="--", alpha=0.5)
     ax.legend()
@@ -944,14 +1014,14 @@ def genera_colapso_susceptibilitat(resultats, resultats_nu, resultat_gamma):
 
         L = resultat["L"]
         T = resultat["T"]
-        Xi = resultat["susceptibilidad"]
+        chi = resultat["susceptibilidad"]
 
         ordre = np.argsort(T)
         T = T[ordre]
-        Xi = Xi[ordre]
+        chi = chi[ordre]
 
         X = (T - TC_TEORICA) * L**(1 / nu)
-        Y = Xi * L**(-gamma / nu)
+        Y = chi * L**(-gamma / nu)
 
         ax.plot(
             X,
@@ -963,7 +1033,7 @@ def genera_colapso_susceptibilitat(resultats, resultats_nu, resultat_gamma):
         )
 
     ax.set_xlabel(r"$(T-T_c)L^{1/\nu}$")
-    ax.set_ylabel(r"$\Xi L^{-\gamma/\nu}$")
+    ax.set_ylabel(r"$\chi L^{-\gamma/\nu}$")
     ax.set_title("Col·lapse de la susceptibilitat")
 
     ax.grid(True, linestyle="--", alpha=0.4)
@@ -1006,6 +1076,9 @@ def main():
 
     # Ajustos parabòlics i temperatures crítiques
     temperatures_critiques = genera_figures(resultats)
+
+    # Gràfics sense escalat
+    genera_grafics_sense_escalat(resultats)
 
     # Gràfic Tc(L)
     genera_grafica_Tc(temperatures_critiques)
