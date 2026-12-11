@@ -1,3 +1,36 @@
+"""
+Aquest codi genera les figures i dades 
+necesaries per resoldre els apartats del 3.4 fins al 4.3
+"""
+
+"""
+Anàlisi termodinàmica i escalat crític del model d'Ising 2D.
+
+Genera:
+    1. ajuste_c.png
+    2. ajuste_Xi.png
+    3. Tc_L.png
+    4. escalado_nu.png
+    5. escalado_gamma.png
+    6. escalado_beta.png
+    7. colapso_magnetitzacio.png
+    8. colapso_susceptibilitat.png
+
+Ajust parabòlic:
+    f(T) = a*T² + b*T + d
+
+Temperatura crítica:
+    Tc = -b/(2*a)
+
+Escalat de Tc:
+    |Tc(L)-Tc(teòrica)| ~ L^(-1/nu)
+
+Susceptibilitat:
+    Xi_max ~ L^(gamma/nu)
+
+Magnetització:
+    m(Tc) ~ L^(-beta/nu)
+"""
 
 import re
 from pathlib import Path
@@ -18,10 +51,12 @@ OUTPUT_DIR = Path(
 )
 
 N_PUNTOS_AJUSTE = 7
+
 TC_TEORICA = 2.269185
 
-# Dimensions excloses dels ajustos d'escalat
-L_EXCLOSOS = []
+# Dimensions excloses dels ajustos d'escalat.
+# Es mantenen en els ajustos parabòlics i en els gràfics.
+L_EXCLOSOS = [48]
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -47,16 +82,16 @@ MAGNITUDES = (
 
 def carrega_resultats():
 
-    fitxers = sorted(RESULTS_DIR.glob("SIM-L*-TMIN*.res"))
+    files = sorted(RESULTS_DIR.glob("SIM-L*-TMIN*.res"))
 
-    if not fitxers:
+    if not files:
         raise FileNotFoundError(
             f"No s'han trobat fitxers a {RESULTS_DIR}"
         )
 
     resultats = []
 
-    for path in fitxers:
+    for path in files:
 
         match = re.search(r"SIM-L(\d+)-TMIN", path.name)
 
@@ -77,12 +112,11 @@ def carrega_resultats():
             print(f"Columnes insuficients a {path.name}")
             continue
 
-        # Columnes dels fitxers .res
         n_spins = data[:, 0]
         temperatura = data[:, 1]
 
-        magnetitzacio_abs = data[:, 5]
         var_energia = data[:, 4]
+        magnetitzacio_abs = data[:, 5]
         var_magnetitzacio = data[:, 6]
 
         L = int(match.group(1))
@@ -94,25 +128,25 @@ def carrega_resultats():
             print(f"N no coincideix amb L² a {path.name}")
             continue
 
-        # Magnetització mitjana absoluta per espín
-        magnetitzacio = magnetitzacio_abs / n_spins
-
         # Capacitat calorífica
         capacidad = var_energia / (
             n_spins * temperatura**2
         )
 
-        # Susceptibilitat magnètica
+        # Susceptibilitat segons la definició utilitzada
         susceptibilidad = var_magnetitzacio / (
             n_spins * temperatura
         )
 
+        # Magnetització absoluta per espín
+        magnetitzacio = magnetitzacio_abs / n_spins
+
         resultats.append({
             "L": L,
             "T": temperatura,
-            "magnetitzacio": magnetitzacio,
             "capacidad": capacidad,
             "susceptibilidad": susceptibilidad,
+            "m": magnetitzacio,
             "fitxer": path.name,
         })
 
@@ -129,27 +163,25 @@ def carrega_resultats():
 # AJUST PARABÒLIC
 # ============================================================
 
-def ajuste_parabolico(T, valors):
+def ajuste_parabolico(T, valores):
 
     ordre = np.argsort(T)
 
     T = T[ordre]
-    valors = valors[ordre]
+    valores = valores[ordre]
 
     # Eliminar temperatures repetides
     T_uniques, indexs = np.unique(T, return_index=True)
-    valors_uniques = valors[indexs]
+    valores_uniques = valores[indexs]
 
     T = T_uniques
-    valors = valors_uniques
+    valores = valores_uniques
 
     if len(T) < 3:
-        raise ValueError(
-            "Calen almenys 3 temperatures."
-        )
+        raise ValueError("Calen almenys 3 temperatures.")
 
     # Localitzar el màxim experimental
-    index_maxim = np.argmax(valors)
+    index_maxim = np.argmax(valores)
 
     # Seleccionar els punts al voltant del màxim
     n = min(N_PUNTOS_AJUSTE, len(T))
@@ -162,10 +194,10 @@ def ajuste_parabolico(T, valors):
         inici = final - n
 
     T_fit = T[inici:final]
-    valors_fit = valors[inici:final]
+    valores_fit = valores[inici:final]
 
     # Ajust: f(T) = a*T² + b*T + d
-    a, b, d = np.polyfit(T_fit, valors_fit, 2)
+    a, b, d = np.polyfit(T_fit, valores_fit, 2)
 
     if a >= 0:
         raise ValueError(
@@ -185,7 +217,7 @@ def ajuste_parabolico(T, valors):
         "Tc": Tc,
         "maximo": valor_maxim,
         "T_fit": T_fit,
-        "valores_fit": valors_fit,
+        "valores_fit": valores_fit,
         "T_min": T_fit.min(),
         "T_max": T_fit.max(),
     }
@@ -204,7 +236,7 @@ def genera_figures(resultats):
 
     for magnitud in MAGNITUDES:
 
-        fig, ax = plt.subplots(figsize=(12, 7))
+        fig, ax = plt.subplots(figsize=(11, 7))
 
         print("\n" + "=" * 65)
         print(magnitud["title"])
@@ -213,7 +245,6 @@ def genera_figures(resultats):
         for resultat in resultats:
 
             L = resultat["L"]
-
             T = resultat["T"]
             valors = resultat[magnitud["key"]]
 
@@ -271,7 +302,6 @@ def genera_figures(resultats):
                 label=rf"Ajust $L={L}$"
             )
 
-            # Màxim de la paràbola
             ax.scatter(
                 Tc,
                 vmax,
@@ -287,6 +317,29 @@ def genera_figures(resultats):
                 alpha=0.7
             )
 
+            text_ajust = (
+                rf"$L={L}$" "\n"
+                rf"$a={a:.5g}$" "\n"
+                rf"$b={b:.5g}$" "\n"
+                rf"$d={d:.5g}$" "\n"
+                rf"$T_c={Tc:.5f}$" "\n"
+                rf"$f(T_c)={vmax:.5g}$"
+            )
+
+            ax.text(
+                0.02,
+                0.98 - 0.23 * len(ax.texts),
+                text_ajust,
+                transform=ax.transAxes,
+                verticalalignment="top",
+                fontsize=8,
+                bbox=dict(
+                    boxstyle="round",
+                    facecolor="white",
+                    alpha=0.8
+                )
+            )
+
             print(f"\nL = {L}")
             print(f"a = {a:.8g}")
             print(f"b = {b:.8g}")
@@ -299,13 +352,7 @@ def genera_figures(resultats):
         ax.set_ylabel(magnitud["ylabel"])
 
         ax.grid(True, linestyle="--", alpha=0.5)
-
-        ax.legend(
-            title="Simulació i ajust",
-            loc="upper left",
-            frameon=True,
-            fontsize=8
-        )
+        ax.legend(title="Simulació i ajust", frameon=True)
 
         fig.tight_layout()
 
@@ -328,57 +375,45 @@ def genera_figures(resultats):
 
 # ============================================================
 # GRÀFIC Tc(L)
-# CAPACITAT CALORÍFICA I SUSCEPTIBILITAT
 # ============================================================
 
 def genera_grafica_Tc(temperatures_critiques):
 
     fig, ax = plt.subplots(figsize=(9, 6))
 
-    configuracions = [
-        {
-            "key": "capacidad",
-            "label": r"Capacitat calorífica $c$",
-            "marker": "o",
-            "offset": 9,
-        },
-        {
-            "key": "susceptibilidad",
-            "label": r"Susceptibilitat $\Xi$",
-            "marker": "s",
-            "offset": -13,
-        },
-    ]
+    dades_c = sorted(
+        temperatures_critiques["capacidad"],
+        key=lambda x: x["L"]
+    )
 
-    for configuracio in configuracions:
+    dades_Xi = sorted(
+        temperatures_critiques["susceptibilidad"],
+        key=lambda x: x["L"]
+    )
 
-        dades = sorted(
-            temperatures_critiques[configuracio["key"]],
-            key=lambda x: x["L"]
-        )
+    L_c = [r["L"] for r in dades_c]
+    Tc_c = [r["Tc"] for r in dades_c]
 
-        L = np.array([r["L"] for r in dades])
-        Tc = np.array([r["Tc"] for r in dades])
+    L_Xi = [r["L"] for r in dades_Xi]
+    Tc_Xi = [r["Tc"] for r in dades_Xi]
 
-        ax.plot(
-            L,
-            Tc,
-            marker=configuracio["marker"],
-            markersize=8,
-            linewidth=2,
-            label=configuracio["label"]
-        )
+    ax.plot(
+        L_c,
+        Tc_c,
+        marker="o",
+        markersize=8,
+        linewidth=2,
+        label=r"Capacitat calorífica $c$"
+    )
 
-        for Li, Tci in zip(L, Tc):
-
-            ax.annotate(
-                f"{Tci:.5f}",
-                (Li, Tci),
-                xytext=(0, configuracio["offset"]),
-                textcoords="offset points",
-                ha="center",
-                fontsize=8
-            )
+    ax.plot(
+        L_Xi,
+        Tc_Xi,
+        marker="s",
+        markersize=8,
+        linewidth=2,
+        label=r"Susceptibilitat magnètica $\Xi$"
+    )
 
     ax.axhline(
         TC_TEORICA,
@@ -388,150 +423,124 @@ def genera_grafica_Tc(temperatures_critiques):
         label=rf"$T_c$ teòrica = {TC_TEORICA:.5f}"
     )
 
-    ax.set_title(
-        r"Temperatura crítica en funció de $L$"
-    )
+    for L, Tc in zip(L_c, Tc_c):
+        ax.annotate(
+            f"{Tc:.5f}",
+            (L, Tc),
+            xytext=(0, 9),
+            textcoords="offset points",
+            ha="center",
+            fontsize=8
+        )
 
+    for L, Tc in zip(L_Xi, Tc_Xi):
+        ax.annotate(
+            f"{Tc:.5f}",
+            (L, Tc),
+            xytext=(0, -15),
+            textcoords="offset points",
+            ha="center",
+            fontsize=8
+        )
+
+    ax.set_title(r"Temperatura crítica en funció de $L$")
     ax.set_xlabel(r"Mida del sistema, $L$")
     ax.set_ylabel(r"Temperatura crítica, $T_c(L)$")
 
     ax.grid(True, linestyle="--", alpha=0.5)
-
-    ax.legend(
-        loc="best",
-        frameon=True
-    )
+    ax.legend(frameon=True)
 
     fig.tight_layout()
 
     output_file = OUTPUT_DIR / "Tc_L.png"
 
-    fig.savefig(
-        output_file,
-        dpi=300,
-        bbox_inches="tight"
-    )
-
+    fig.savefig(output_file, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
     print(f"\nGràfic desat: {output_file}")
 
 
 # ============================================================
-# AJUST DE NU PER A UNA MAGNITUD
-# ============================================================
-
-def ajusta_nu(temperatures_critiques, clau):
-
-    dades = sorted(
-        temperatures_critiques[clau],
-        key=lambda x: x["L"]
-    )
-
-    L = np.array(
-        [r["L"] for r in dades],
-        dtype=float
-    )
-
-    Tc = np.array(
-        [r["Tc"] for r in dades],
-        dtype=float
-    )
-
-    diferencia = np.abs(Tc - TC_TEORICA)
-
-    mascara = (
-        (diferencia > 0)
-        & (~np.isin(L, L_EXCLOSOS))
-    )
-
-    L = L[mascara]
-    diferencia = diferencia[mascara]
-
-    if len(L) < 3:
-        raise ValueError(
-            f"No hi ha prou dades per calcular nu amb {clau}."
-        )
-
-    x = np.log(L)
-    y = np.log(diferencia)
-
-    parametres, cov = np.polyfit(
-        x, y, 1, cov=True
-    )
-
-    a, b = parametres
-
-    sigma_a = np.sqrt(cov[0, 0])
-
-    if a >= 0:
-        raise ValueError(
-            f"La pendent del càlcul de nu amb {clau} és positiva."
-        )
-
-    nu = -1 / a
-    sigma_nu = sigma_a / a**2
-
-    return {
-        "L": L,
-        "x": x,
-        "y": y,
-        "a": a,
-        "b": b,
-        "sigma_a": sigma_a,
-        "nu": nu,
-        "sigma_nu": sigma_nu,
-    }
-
-
-# ============================================================
-# GRÀFIC DE NU
-# COMPARACIÓ ENTRE CAPACITAT I SUSCEPTIBILITAT
+# CÀLCUL DE NU
 # ============================================================
 
 def genera_grafica_nu(temperatures_critiques):
 
-    resultat_c = ajusta_nu(
-        temperatures_critiques,
-        "capacidad"
-    )
+    fig, ax = plt.subplots(figsize=(10, 7))
+    resultats_nu = {}
 
-    resultat_Xi = ajusta_nu(
-        temperatures_critiques,
-        "susceptibilidad"
-    )
-
-    configuracions = [
+    magnituds = (
         {
-            "resultat": resultat_c,
+            "key": "capacidad",
             "label": r"Capacitat calorífica $c$",
             "marker": "o",
         },
         {
-            "resultat": resultat_Xi,
-            "label": r"Susceptibilitat $\Xi$",
+            "key": "susceptibilidad",
+            "label": r"Susceptibilitat magnètica $\Xi$",
             "marker": "s",
         },
-    ]
+    )
 
-    fig, ax = plt.subplots(figsize=(10, 7))
+    for magnitud in magnituds:
 
-    for configuracio in configuracions:
+        dades = sorted(
+            temperatures_critiques[magnitud["key"]],
+            key=lambda x: x["L"]
+        )
 
-        resultat = configuracio["resultat"]
+        L = np.array([r["L"] for r in dades], dtype=float)
+        Tc = np.array([r["Tc"] for r in dades], dtype=float)
 
-        x = resultat["x"]
-        y = resultat["y"]
+        # Excloure dimensions seleccionades dels ajustos
+        mascara_L = ~np.isin(L, L_EXCLOSOS)
+        L = L[mascara_L]
+        Tc = Tc[mascara_L]
 
-        a = resultat["a"]
-        b = resultat["b"]
+        diferencia = np.abs(Tc - TC_TEORICA)
+
+        mascara = diferencia > 0
+        L = L[mascara]
+        diferencia = diferencia[mascara]
+
+        if len(L) < 3:
+            print(
+                f"No hi ha prou dades per calcular nu: "
+                f"{magnitud['key']}"
+            )
+            continue
+
+        x = np.log(L)
+        y = np.log(diferencia)
+
+        parametres, cov = np.polyfit(x, y, 1, cov=True)
+
+        a, b = parametres
+        sigma_a = np.sqrt(cov[0, 0])
+
+        if a >= 0:
+            nu = np.nan
+            sigma_nu = np.nan
+            print(f"AVÍS: pendent positiva per a {magnitud['key']}.")
+
+        else:
+            nu = -1 / a
+            sigma_nu = sigma_a / a**2
+
+        resultats_nu[magnitud["key"]] = {
+            "a": a,
+            "sigma_a": sigma_a,
+            "b": b,
+            "nu": nu,
+            "sigma_nu": sigma_nu,
+        }
 
         ax.scatter(
             x,
             y,
-            marker=configuracio["marker"],
+            marker=magnitud["marker"],
             s=75,
-            label=configuracio["label"]
+            label=magnitud["label"]
         )
 
         x_fit = np.linspace(x.min(), x.max(), 200)
@@ -541,136 +550,100 @@ def genera_grafica_nu(temperatures_critiques):
             x_fit,
             y_fit,
             linestyle="--",
-            linewidth=2
+            linewidth=2,
+            label=rf"Ajust: $a={a:.5f}\pm{sigma_a:.5f}$"
         )
 
-        for xi, yi, Li in zip(
-            x, y, resultat["L"]
-        ):
-
+        for xi, yi, Li in zip(x, y, L):
             ax.annotate(
                 f"L={int(Li)}",
                 (xi, yi),
-                xytext=(5, 7),
+                xytext=(5, 6),
                 textcoords="offset points",
                 fontsize=8
             )
 
-    text_resultat = (
-        rf"$\nu_c = {resultat_c['nu']:.5f}"
-        rf"\pm{resultat_c['sigma_nu']:.5f}$" "\n"
-        rf"$\nu_\Xi = {resultat_Xi['nu']:.5f}"
-        rf"\pm{resultat_Xi['sigma_nu']:.5f}$"
-    )
+        print("\n" + "=" * 60)
+        print(f"ESCALAT: {magnitud['label']}")
+        print("=" * 60)
+        print(f"Pendent a = {a:.8f} ± {sigma_a:.8f}")
+        print(f"Ordenada b = {b:.8f}")
+        print(f"nu = {nu:.8f} ± {sigma_nu:.8f}")
+
+    text_nu = ""
+
+    for key, resultat in resultats_nu.items():
+
+        nu = resultat["nu"]
+        sigma_nu = resultat["sigma_nu"]
+
+        if np.isfinite(nu):
+
+            nom = (
+                r"$\nu_c$" if key == "capacidad"
+                else r"$\nu_\Xi$"
+            )
+
+            text_nu += (
+                f"{nom} = {nu:.5f} ± {sigma_nu:.5f}\n"
+                f"Pendent = {resultat['a']:.5f} "
+                f"± {resultat['sigma_a']:.5f}\n\n"
+            )
 
     ax.text(
+        0.03,
         0.97,
-        0.97,
-        text_resultat,
+        text_nu,
         transform=ax.transAxes,
-        fontsize=10,
         verticalalignment="top",
-        horizontalalignment="right",
+        fontsize=10,
         bbox=dict(
             boxstyle="round",
             facecolor="white",
-            alpha=0.9
+            alpha=0.85
         )
     )
 
     ax.set_title(
         r"Escalat de la temperatura crítica i càlcul de $\nu$"
     )
-
     ax.set_xlabel(r"$\log(L)$")
     ax.set_ylabel(
         r"$\log|T_c(L)-T_c^{\mathrm{teòrica}}|$"
     )
 
     ax.grid(True, linestyle="--", alpha=0.5)
-
-    ax.legend(
-        loc="lower left",
-        frameon=True,
-        fontsize=9
-    )
+    ax.legend(frameon=True)
 
     fig.tight_layout()
 
     output_file = OUTPUT_DIR / "escalado_nu.png"
-
-    fig.savefig(
-        output_file,
-        dpi=300,
-        bbox_inches="tight"
-    )
-
+    fig.savefig(output_file, dpi=300, bbox_inches="tight")
     plt.close(fig)
-
-    print("\n" + "=" * 65)
-    print("COMPARACIÓ DELS EXPONENTS CRÍTICS NU")
-    print("=" * 65)
-
-    print("\nA partir de la capacitat calorífica:")
-    print(
-        f"Pendent a_c = {resultat_c['a']:.8f} "
-        f"± {resultat_c['sigma_a']:.8f}"
-    )
-    print(f"Ordenada b_c = {resultat_c['b']:.8f}")
-    print(
-        f"nu_c = {resultat_c['nu']:.8f} "
-        f"± {resultat_c['sigma_nu']:.8f}"
-    )
-
-    print("\nA partir de la susceptibilitat:")
-    print(
-        f"Pendent a_Xi = {resultat_Xi['a']:.8f} "
-        f"± {resultat_Xi['sigma_a']:.8f}"
-    )
-    print(f"Ordenada b_Xi = {resultat_Xi['b']:.8f}")
-    print(
-        f"nu_Xi = {resultat_Xi['nu']:.8f} "
-        f"± {resultat_Xi['sigma_nu']:.8f}"
-    )
 
     print(f"\nGràfic desat: {output_file}")
 
-    # Retornem els dos resultats.
-    # Els altres exponents utilitzaran nu_Xi.
-    return {
-        "capacidad": resultat_c,
-        "susceptibilidad": resultat_Xi,
-    }
+    return resultats_nu
 
 
 # ============================================================
 # CÀLCUL DE GAMMA
-# UTILITZANT NU DE LA SUSCEPTIBILITAT
 # ============================================================
 
 def genera_grafica_gamma(temperatures_critiques, resultats_nu):
-
-    nu = resultats_nu["susceptibilidad"]["nu"]
-    sigma_nu = resultats_nu["susceptibilidad"]["sigma_nu"]
 
     dades = sorted(
         temperatures_critiques["susceptibilidad"],
         key=lambda x: x["L"]
     )
 
-    L = np.array(
-        [r["L"] for r in dades],
-        dtype=float
-    )
-
-    Xi_max = np.array(
-        [r["maximo"] for r in dades],
-        dtype=float
-    )
+    L = np.array([r["L"] for r in dades], dtype=float)
+    Xi_max = np.array([r["maximo"] for r in dades], dtype=float)
 
     mascara = (
-        (Xi_max > 0)
-        & (~np.isin(L, L_EXCLOSOS))
+        (~np.isin(L, L_EXCLOSOS))
+        & (L > 0)
+        & (Xi_max > 0)
     )
 
     L = L[mascara]
@@ -678,21 +651,20 @@ def genera_grafica_gamma(temperatures_critiques, resultats_nu):
 
     if len(L) < 3:
         raise ValueError(
-            "No hi ha prou dades per calcular gamma."
+            "No hi ha prou dimensions per calcular gamma."
         )
 
     x = np.log(L)
     y = np.log(Xi_max)
 
-    parametres, cov = np.polyfit(
-        x, y, 1, cov=True
-    )
+    parametres, cov = np.polyfit(x, y, 1, cov=True)
 
     a, b = parametres
-
     sigma_a = np.sqrt(cov[0, 0])
 
-    # gamma/nu = pendent
+    nu = resultats_nu["susceptibilidad"]["nu"]
+    sigma_nu = resultats_nu["susceptibilidad"]["sigma_nu"]
+
     gamma = a * nu
 
     sigma_gamma = np.sqrt(
@@ -700,314 +672,310 @@ def genera_grafica_gamma(temperatures_critiques, resultats_nu):
         + (a * sigma_nu)**2
     )
 
-    fig, ax = plt.subplots(figsize=(10, 7))
+    fig, ax = plt.subplots(figsize=(9, 6))
 
-    ax.scatter(
-        x,
-        y,
-        marker="s",
-        s=75,
-        label=r"Màxims de la susceptibilitat $\Xi_{\max}$"
-    )
+    ax.scatter(L, Xi_max, s=75, label=r"$\Xi_{\max}$")
 
     x_fit = np.linspace(x.min(), x.max(), 200)
     y_fit = a * x_fit + b
 
     ax.plot(
-        x_fit,
-        y_fit,
-        linestyle="--",
-        linewidth=2,
-        label="Ajust lineal"
+        np.exp(x_fit),
+        np.exp(y_fit),
+        "--",
+        label=rf"Ajust: $\gamma/\nu={a:.5f}\pm{sigma_a:.5f}$"
     )
 
-    for i, (xi, yi, Li) in enumerate(zip(x, y, L)):
-
-        desplacament = 8 if i % 2 == 0 else -14
-
+    for Li, yi in zip(L, Xi_max):
         ax.annotate(
             f"L={int(Li)}",
-            (xi, yi),
-            xytext=(5, desplacament),
-            textcoords="offset points",
-            fontsize=8
+            (Li, yi),
+            xytext=(5, 5),
+            textcoords="offset points"
         )
 
-    text_resultat = (
-        rf"$\gamma/\nu = {a:.5f}\pm{sigma_a:.5f}$" "\n"
-        rf"$\nu_\Xi = {nu:.5f}\pm{sigma_nu:.5f}$" "\n"
-        rf"$\gamma = {gamma:.5f}\pm{sigma_gamma:.5f}$"
-    )
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel(r"Mida del sistema, $L$")
+    ax.set_ylabel(r"Susceptibilitat màxima, $\Xi_{\max}$")
+    ax.set_title(r"Càlcul de l'exponent crític $\gamma$")
+    ax.grid(True, which="both", linestyle="--", alpha=0.5)
+    ax.legend()
 
     ax.text(
-        0.03,
-        0.97,
-        text_resultat,
+        0.04,
+        0.96,
+        rf"$\gamma/\nu={a:.5f}\pm{sigma_a:.5f}$" "\n"
+        rf"$\nu={nu:.5f}\pm{sigma_nu:.5f}$" "\n"
+        rf"$\gamma={gamma:.5f}\pm{sigma_gamma:.5f}$",
         transform=ax.transAxes,
-        fontsize=10,
-        verticalalignment="top",
-        horizontalalignment="left",
-        bbox=dict(
-            boxstyle="round",
-            facecolor="white",
-            alpha=0.9
-        )
-    )
-
-    ax.set_title(
-        r"Escalat de la susceptibilitat i càlcul de $\gamma$"
-    )
-
-    ax.set_xlabel(r"$\log(L)$")
-    ax.set_ylabel(r"$\log(\Xi_{\max})$")
-
-    ax.grid(True, linestyle="--", alpha=0.5)
-
-    ax.legend(
-        loc="upper left",
-        bbox_to_anchor=(0.03, 0.73),
-        frameon=True,
-        fontsize=9
+        va="top",
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
     )
 
     fig.tight_layout()
 
     output_file = OUTPUT_DIR / "escalado_gamma.png"
-
-    fig.savefig(
-        output_file,
-        dpi=300,
-        bbox_inches="tight"
-    )
-
+    fig.savefig(output_file, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
     print("\n" + "=" * 60)
-    print("CÀLCUL DE L'EXPONENT CRÍTIC GAMMA")
+    print("CÀLCUL DE GAMMA")
     print("=" * 60)
-
-    print(f"Pendent a = gamma/nu = {a:.8f} ± {sigma_a:.8f}")
-    print(f"Ordenada b = {b:.8f}")
-    print(f"nu (susceptibilitat) = {nu:.8f} ± {sigma_nu:.8f}")
+    print(f"Pendent gamma/nu = {a:.8f} ± {sigma_a:.8f}")
+    print(f"nu = {nu:.8f} ± {sigma_nu:.8f}")
     print(f"gamma = {gamma:.8f} ± {sigma_gamma:.8f}")
+    print(f"Gràfic desat: {output_file}")
 
-    print(f"\nGràfic desat: {output_file}")
+    return {
+        "gamma": gamma,
+        "sigma_gamma": sigma_gamma,
+        "gamma_sobre_nu": a,
+        "sigma_a": sigma_a,
+    }
 
 
 # ============================================================
-# CÀLCUL DE BETA
-# MÈTODE B: ESCALAT DE MIDA FINITA
-# UTILITZANT NU DE LA SUSCEPTIBILITAT
+# CÀLCUL DE BETA - MÈTODE B
 # ============================================================
 
 def genera_grafica_beta(resultats, resultats_nu):
 
-    nu = resultats_nu["susceptibilidad"]["nu"]
-    sigma_nu = resultats_nu["susceptibilidad"]["sigma_nu"]
-
     dades_beta = []
-
-    print("\n" + "=" * 60)
-    print("MAGNETITZACIÓ A LA TEMPERATURA CRÍTICA")
-    print("=" * 60)
 
     for resultat in resultats:
 
         L = resultat["L"]
 
-        T = np.asarray(resultat["T"], dtype=float)
-        m = np.asarray(resultat["magnetitzacio"], dtype=float)
-
-        # Excloure dimensions no desitjades
         if L in L_EXCLOSOS:
-            print(f"L={L}: exclòs de l'ajust.")
             continue
 
-        # Ordenar les dades per temperatura
+        T = resultat["T"]
+        m = resultat["m"]
+
         ordre = np.argsort(T)
         T = T[ordre]
         m = m[ordre]
 
-        # Eliminar temperatures repetides
-        T_uniques, indexs = np.unique(T, return_index=True)
-        m_uniques = m[indexs]
-
-        T = T_uniques
-        m = m_uniques
-
-        # Comprovar que Tc teòrica està dins del rang simulat
+        # Només interpolar si Tc teòrica és dins del rang simulat
         if TC_TEORICA < T.min() or TC_TEORICA > T.max():
-
             print(
-                f"L={L}: no es pot interpolar a Tc={TC_TEORICA:.6f}. "
-                f"Rang disponible: [{T.min():.6f}, {T.max():.6f}]"
+                f"AVÍS: Tc teòrica fora del rang de temperatures "
+                f"per a L={L}. S'exclou del càlcul de beta."
             )
             continue
 
-        # Interpolació de la magnetització a Tc teòrica
-        m_Tc = np.interp(
-            TC_TEORICA,
-            T,
-            m
-        )
+        m_tc = np.interp(TC_TEORICA, T, m)
 
-        if m_Tc <= 0:
-            print(f"L={L}: magnetització no positiva, s'ignora.")
-            continue
-
-        dades_beta.append({
-            "L": L,
-            "m_Tc": m_Tc,
-        })
-
-        print(
-            f"L={L}: m(Tc) = {m_Tc:.8f}"
-        )
+        if m_tc > 0:
+            dades_beta.append({
+                "L": L,
+                "m_tc": m_tc,
+            })
 
     if len(dades_beta) < 3:
         raise ValueError(
-            "No hi ha prou dimensions vàlides per calcular beta."
+            "No hi ha prou dades per calcular beta."
         )
 
-    dades_beta = sorted(
-        dades_beta,
-        key=lambda x: x["L"]
-    )
+    # Ordenar i convertir a arrays
+    dades_beta.sort(key=lambda x: x["L"])
 
-    L = np.array(
-        [r["L"] for r in dades_beta],
-        dtype=float
-    )
+    L = np.array([r["L"] for r in dades_beta], dtype=float)
+    m_tc = np.array([r["m_tc"] for r in dades_beta], dtype=float)
 
-    m_Tc = np.array(
-        [r["m_Tc"] for r in dades_beta],
-        dtype=float
-    )
-
-    # Transformació logarítmica
     x = np.log(L)
-    y = np.log(m_Tc)
+    y = np.log(m_tc)
 
-    # Ajust lineal:
-    # log(m) = a*log(L) + b
-    parametres, cov = np.polyfit(
-        x, y, 1, cov=True
-    )
+    parametres, cov = np.polyfit(x, y, 1, cov=True)
 
     a, b = parametres
-
     sigma_a = np.sqrt(cov[0, 0])
 
-    # a = -beta/nu
-    beta_sobre_nu = -a
+    nu = resultats_nu["susceptibilidad"]["nu"]
+    sigma_nu = resultats_nu["susceptibilidad"]["sigma_nu"]
 
-    # beta = -a*nu
     beta = -a * nu
 
-    # Propagació d'incerteses
     sigma_beta = np.sqrt(
         (nu * sigma_a)**2
         + (a * sigma_nu)**2
     )
 
-    # ========================================================
-    # GRÀFIC
-    # ========================================================
-
-    fig, ax = plt.subplots(figsize=(10, 7))
+    fig, ax = plt.subplots(figsize=(9, 6))
 
     ax.scatter(
-        x,
-        y,
-        marker="^",
-        s=85,
-        label=r"Magnetització $m(T_c,L)$"
+        L,
+        m_tc,
+        s=75,
+        label=r"$m(T_c)$"
     )
 
     x_fit = np.linspace(x.min(), x.max(), 200)
     y_fit = a * x_fit + b
 
     ax.plot(
-        x_fit,
-        y_fit,
-        linestyle="--",
-        linewidth=2,
-        label="Ajust lineal"
+        np.exp(x_fit),
+        np.exp(y_fit),
+        "--",
+        label=rf"Ajust: $-\beta/\nu={a:.5f}\pm{sigma_a:.5f}$"
     )
 
-    for xi, yi, Li in zip(x, y, L):
-
+    for Li, yi in zip(L, m_tc):
         ax.annotate(
             f"L={int(Li)}",
-            (xi, yi),
-            xytext=(5, 8),
-            textcoords="offset points",
-            fontsize=8
+            (Li, yi),
+            xytext=(5, 5),
+            textcoords="offset points"
         )
 
-    text_resultat = (
-        rf"$-\beta/\nu = {a:.5f}\pm{sigma_a:.5f}$" "\n"
-        rf"$\nu_\Xi = {nu:.5f}\pm{sigma_nu:.5f}$" "\n"
-        rf"$\beta = {beta:.5f}\pm{sigma_beta:.5f}$"
-    )
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel(r"Mida del sistema, $L$")
+    ax.set_ylabel(r"Magnetització absoluta a $T_c$, $\langle |m| \rangle$")
+    ax.set_title(r"Càlcul de l'exponent crític $\beta$")
+    ax.grid(True, which="both", linestyle="--", alpha=0.5)
+    ax.legend()
 
     ax.text(
-        0.97,
-        0.97,
-        text_resultat,
+        0.04,
+        0.96,
+        rf"$-\beta/\nu={a:.5f}\pm{sigma_a:.5f}$" "\n"
+        rf"$\nu={nu:.5f}\pm{sigma_nu:.5f}$" "\n"
+        rf"$\beta={beta:.5f}\pm{sigma_beta:.5f}$",
         transform=ax.transAxes,
-        fontsize=10,
-        verticalalignment="top",
-        horizontalalignment="right",
-        bbox=dict(
-            boxstyle="round",
-            facecolor="white",
-            alpha=0.9
-        )
-    )
-
-    ax.set_title(
-        r"Escalat de la magnetització i càlcul de $\beta$"
-    )
-
-    ax.set_xlabel(r"$\log(L)$")
-    ax.set_ylabel(r"$\log(m(T_c,L))$")
-
-    ax.grid(True, linestyle="--", alpha=0.5)
-
-    ax.legend(
-        loc="lower left",
-        frameon=True,
-        fontsize=9
+        va="top",
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
     )
 
     fig.tight_layout()
 
     output_file = OUTPUT_DIR / "escalado_beta.png"
-
-    fig.savefig(
-        output_file,
-        dpi=300,
-        bbox_inches="tight"
-    )
-
+    fig.savefig(output_file, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
-    # ========================================================
-    # RESULTATS
-    # ========================================================
-
     print("\n" + "=" * 60)
-    print("CÀLCUL DE L'EXPONENT CRÍTIC BETA")
+    print("CÀLCUL DE BETA - MÈTODE B")
     print("=" * 60)
-
-    print(f"Pendent a = -beta/nu = {a:.8f} ± {sigma_a:.8f}")
-    print(f"Ordenada b = {b:.8f}")
-    print(f"-beta/nu = {a:.8f}")
-    print(f"nu (susceptibilitat) = {nu:.8f} ± {sigma_nu:.8f}")
+    print(f"Pendent -beta/nu = {a:.8f} ± {sigma_a:.8f}")
+    print(f"nu = {nu:.8f} ± {sigma_nu:.8f}")
     print(f"beta = {beta:.8f} ± {sigma_beta:.8f}")
+    print(f"Gràfic desat: {output_file}")
 
-    print(f"\nGràfic desat: {output_file}")
+    return {
+        "beta": beta,
+        "sigma_beta": sigma_beta,
+        "beta_sobre_nu": -a,
+        "sigma_a": sigma_a,
+    }
+
+
+# ============================================================
+# COL·LAPSE DE LA MAGNETITZACIÓ ABSOLUTA
+# ============================================================
+
+def genera_colapso_magnetitzacio(resultats, resultats_nu, resultat_beta):
+
+    nu = resultats_nu["susceptibilidad"]["nu"]
+    beta = resultat_beta["beta"]
+
+    if not np.isfinite(nu) or not np.isfinite(beta):
+        raise ValueError(
+            "No es poden generar els col·lapses amb exponents no vàlids."
+        )
+
+    fig, ax = plt.subplots(figsize=(9, 6))
+
+    for resultat in resultats:
+
+        L = resultat["L"]
+        T = resultat["T"]
+        m = resultat["m"]
+
+        ordre = np.argsort(T)
+        T = T[ordre]
+        m = m[ordre]
+
+        X = (T - TC_TEORICA) * L**(1 / nu)
+        Y = m * L**(beta / nu)
+
+        ax.plot(
+            X,
+            Y,
+            "o-",
+            markersize=3,
+            linewidth=1,
+            label=f"L = {L}"
+        )
+
+    ax.set_xlabel(r"$(T-T_c)L^{1/\nu}$")
+    ax.set_ylabel(r"$\langle |m| \rangle L^{\beta/\nu}$")
+    ax.set_title("Col·lapse de la magnetització absoluta")
+
+    ax.grid(True, linestyle="--", alpha=0.4)
+    ax.legend(title="Mida del sistema")
+
+    fig.tight_layout()
+
+    output_file = OUTPUT_DIR / "colapso_magnetitzacio.png"
+    fig.savefig(output_file, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+    print(f"\nCol·lapse de la magnetització desat: {output_file}")
+
+
+# ============================================================
+# COL·LAPSE DE LA SUSCEPTIBILITAT
+# ============================================================
+
+def genera_colapso_susceptibilitat(resultats, resultats_nu, resultat_gamma):
+
+    nu = resultats_nu["susceptibilidad"]["nu"]
+    gamma = resultat_gamma["gamma"]
+
+    if not np.isfinite(nu) or not np.isfinite(gamma):
+        raise ValueError(
+            "No es poden generar els col·lapses amb exponents no vàlids."
+        )
+
+    fig, ax = plt.subplots(figsize=(9, 6))
+
+    for resultat in resultats:
+
+        L = resultat["L"]
+        T = resultat["T"]
+        Xi = resultat["susceptibilidad"]
+
+        ordre = np.argsort(T)
+        T = T[ordre]
+        Xi = Xi[ordre]
+
+        X = (T - TC_TEORICA) * L**(1 / nu)
+        Y = Xi * L**(-gamma / nu)
+
+        ax.plot(
+            X,
+            Y,
+            "o-",
+            markersize=3,
+            linewidth=1,
+            label=f"L = {L}"
+        )
+
+    ax.set_xlabel(r"$(T-T_c)L^{1/\nu}$")
+    ax.set_ylabel(r"$\Xi L^{-\gamma/\nu}$")
+    ax.set_title("Col·lapse de la susceptibilitat")
+
+    ax.grid(True, linestyle="--", alpha=0.4)
+    ax.legend(title="Mida del sistema")
+
+    fig.tight_layout()
+
+    output_file = OUTPUT_DIR / "colapso_susceptibilitat.png"
+    fig.savefig(output_file, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+    print(f"\nCol·lapse de la susceptibilitat desat: {output_file}")
 
 
 # ============================================================
@@ -1034,25 +1002,41 @@ def main():
         )
     )
 
+    print(f"Dimensions excloses dels ajustos d'escalat: {L_EXCLOSOS}")
+
     # Ajustos parabòlics i temperatures crítiques
     temperatures_critiques = genera_figures(resultats)
 
-    # Gràfic Tc(L): capacitat calorífica i susceptibilitat
+    # Gràfic Tc(L)
     genera_grafica_Tc(temperatures_critiques)
 
-    # Càlcul de nu: dos mètodes
+    # Càlcul de nu
     resultats_nu = genera_grafica_nu(temperatures_critiques)
 
-    # Càlcul de gamma utilitzant nu de la susceptibilitat
-    genera_grafica_gamma(
+    # Càlcul de gamma
+    resultat_gamma = genera_grafica_gamma(
         temperatures_critiques,
         resultats_nu
     )
 
-    # Càlcul de beta utilitzant nu de la susceptibilitat
-    genera_grafica_beta(
+    # Càlcul de beta pel mètode B
+    resultat_beta = genera_grafica_beta(
         resultats,
         resultats_nu
+    )
+
+    # Col·lapse de la magnetització absoluta
+    genera_colapso_magnetitzacio(
+        resultats,
+        resultats_nu,
+        resultat_beta
+    )
+
+    # Col·lapse de la susceptibilitat
+    genera_colapso_susceptibilitat(
+        resultats,
+        resultats_nu,
+        resultat_gamma
     )
 
 
